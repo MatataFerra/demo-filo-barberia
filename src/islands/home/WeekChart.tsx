@@ -62,10 +62,12 @@ export default function WeekChart() {
             <dt class="text-small text-sage-300">
               {hover !== null ? "Día seleccionado" : "El día más libre"}
             </dt>
-            <dd class="mt-1 font-display text-[1.5rem] tracking-[-0.02em] text-cream-50 capitalize">
-              {focus &&
-                `${formatWeekdayShort(fromDateKey(focus.dateKey))} ${fromDateKey(focus.dateKey).getDate()}`}
-              <span class="ml-2 font-body tabular-nums text-[1rem] text-mint tabular-nums">
+            <dd class="mt-1 font-display text-[1.5rem] tracking-[-0.02em] text-cream-50">
+              <span class="capitalize">
+                {focus &&
+                  `${formatWeekdayShort(fromDateKey(focus.dateKey))} ${fromDateKey(focus.dateKey).getDate()}`}
+              </span>
+              <span class="ml-2 font-body text-[1rem] text-mint tabular-nums">
                 {focus?.free} libres
               </span>
             </dd>
