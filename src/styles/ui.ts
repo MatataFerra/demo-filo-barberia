@@ -14,7 +14,7 @@ export const card =
   "rounded-[1.75rem] bg-cream-50 p-5 shadow-float ring-1 ring-cream-300/60 sm:rounded-[2.25rem] sm:p-8 lg:p-10";
 
 const btnBase =
-  "group inline-flex items-center justify-center gap-3 rounded-full font-display font-semibold whitespace-nowrap transition-[transform,background-color,color,box-shadow] duration-300 ease-out motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:bg-cream-300 disabled:text-pine-ink/50";
+  "group inline-flex items-center justify-center gap-3 rounded-full font-display font-semibold whitespace-nowrap transition-[transform,background-color,color,box-shadow] duration-300 ease-out motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:bg-cream-300 disabled:text-pine-ink/65";
 
 export const btn = {
   primary: `${btnBase} h-14 px-8 bg-forest-800 text-cream-50 hover:bg-forest-700 motion-safe:hover:-translate-y-0.5`,

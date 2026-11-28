@@ -212,7 +212,7 @@ export default function BookingFlow({ photos }: Props) {
             ["Total", `${formatARS(b.totalARS)} · en el local`],
           ].map(([k, v]) => (
             <div key={k} class="flex justify-between gap-6 py-3.5">
-              <dt class="text-small text-pine-ink/60">{k}</dt>
+              <dt class="text-small text-pine-ink/65">{k}</dt>
               <dd class="text-right text-small font-medium tabular-nums">{v}</dd>
             </div>
           ))}
@@ -310,7 +310,7 @@ export default function BookingFlow({ photos }: Props) {
         <h2 ref={headingRef} id="step-title" tabIndex={-1} class={`${h3} mt-3 outline-none`}>
           {step.label}
         </h2>
-        <p class="mt-1 text-small text-pine-ink/60">
+        <p class="mt-1 text-small text-pine-ink/65">
           {
             {
               1: "Podés elegir más de uno. El combo reemplaza al corte y la barba por separado.",
@@ -378,7 +378,7 @@ export default function BookingFlow({ photos }: Props) {
                 .filter(([, v]) => v)
                 .map(([k, v]) => (
                   <div key={k} class="flex justify-between gap-6 py-3.5">
-                    <dt class="text-small text-pine-ink/60">{k}</dt>
+                    <dt class="text-small text-pine-ink/65">{k}</dt>
                     <dd class="text-right text-small font-medium">{v}</dd>
                   </div>
                 ))}

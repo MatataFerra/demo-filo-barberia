@@ -38,7 +38,7 @@ export default function MyBookings() {
           <Calendar class="size-7" />
         </span>
         <h2 class={`${h3} mt-6`}>Todavía no tenés turnos</h2>
-        <p class="mt-2 text-pine-ink/60">
+        <p class="mt-2 text-pine-ink/65">
           Los turnos que reserves desde este navegador van a aparecer acá.
         </p>
         <a href="/reservar" class={`${btn.primary} mt-8`}>
@@ -72,7 +72,7 @@ export default function MyBookings() {
           <p class="font-display text-[1.125rem] font-medium tracking-[-0.01em]">
             {b.serviceIds.map((id) => SERVICES_BY_ID[id].name).join(", ")}
           </p>
-          <p class="mt-0.5 text-small text-pine-ink/60">
+          <p class="mt-0.5 text-small text-pine-ink/65">
             <span class="tabular-nums">{time} h</span> · {formatDuration(b.durationMin)} · con{" "}
             {BARBERS_BY_ID[b.barberId].name}
           </p>
@@ -140,14 +140,14 @@ export default function MyBookings() {
           ))}
         </ul>
       ) : (
-        <p class="mt-4 rounded-2xl bg-cream-100 px-5 py-6 text-pine-ink/60">
+        <p class="mt-4 rounded-2xl bg-cream-100 px-5 py-6 text-pine-ink/65">
           No tenés turnos próximos.
         </p>
       )}
 
       {past.length > 0 && (
         <>
-          <h2 class={`${eyebrow} mt-12 text-pine-ink/50`}>Anteriores</h2>
+          <h2 class={`${eyebrow} mt-12 text-pine-ink/65`}>Anteriores</h2>
           <ul class="mt-4 grid gap-3">
             {past.map((b) => (
               <Row key={b.id} b={b} isPast />

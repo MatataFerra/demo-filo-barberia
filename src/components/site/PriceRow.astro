@@ -16,7 +16,6 @@ const comboSaving = S.corte.priceARS + S.barba.priceARS - S.combo.priceARS;
   <a
     href={`/reservar?servicio=${service.id}`}
     class="group flex items-center gap-5 py-6"
-    aria-label={`Reservar ${service.name}, ${formatARS(service.priceARS)}`}
   >
     <div class="min-w-0 flex-1">
       <h3
@@ -31,13 +30,13 @@ const comboSaving = S.corte.priceARS + S.barba.priceARS - S.combo.priceARS;
           )
         }
       </h3>
-      <p class="mt-1 text-small text-pine-ink/60">{service.description}</p>
+      <p class="mt-1 text-small text-pine-ink/65">{service.description}</p>
     </div>
     <div class="text-right">
       <p class="font-body text-[1.375rem] tracking-[-0.02em] tabular-nums">
         {formatARS(service.priceARS)}
       </p>
-      <p class="text-small text-pine-ink/50 tabular-nums">{formatDuration(service.durationMin)}</p>
+      <p class="text-small text-pine-ink/65 tabular-nums">{formatDuration(service.durationMin)}</p>
     </div>
     <span
       class="grid size-10 shrink-0 place-items-center rounded-full text-forest-700 ring-1 ring-cream-300 transition-[background-color,color,rotate] duration-300 group-hover:-rotate-45 group-hover:bg-forest-800 group-hover:text-cream-50"

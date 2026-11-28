@@ -58,13 +58,13 @@ export function ServicesStep({
                 <span class="block font-display font-medium tracking-[-0.01em] text-pine-ink">
                   {service.name}
                 </span>
-                <span class="mt-0.5 block text-small text-pine-ink/60">{service.description}</span>
+                <span class="mt-0.5 block text-small text-pine-ink/65">{service.description}</span>
               </span>
               <span class="text-right">
                 <span class="block font-body text-[1.0625rem] tabular-nums">
                   {formatARS(service.priceARS)}
                 </span>
-                <span class="block text-[0.75rem] text-pine-ink/50 tabular-nums">
+                <span class="block text-[0.75rem] text-pine-ink/65 tabular-nums">
                   {formatDuration(service.durationMin)}
                 </span>
               </span>
@@ -145,7 +145,7 @@ export function BarberStep({
               <span class="block font-display font-medium tracking-[-0.01em] text-pine-ink">
                 {option.name}
               </span>
-              <span class="mt-0.5 block text-small text-pine-ink/60">{option.role}</span>
+              <span class="mt-0.5 block text-small text-pine-ink/65">{option.role}</span>
             </span>
             <Tick on={on} />
           </button>
@@ -227,7 +227,7 @@ export function DateTimeStep({
       {dateKey && (
         <fieldset>
           <legend class={legend}>Horario · {formatLongDate(fromDateKey(dateKey))}</legend>
-          <p class="mt-2 flex items-center gap-2 text-small text-pine-ink/60" aria-live="polite">
+          <p class="mt-2 flex items-center gap-2 text-small text-pine-ink/65" aria-live="polite">
             <span
               class={`size-2 rounded-full ${freeCount ? "bg-mint" : "bg-closed"}`}
               aria-hidden="true"
@@ -295,7 +295,7 @@ function Field({
     <div>
       <label for={id} class="block text-small font-medium text-pine-ink">
         {label}
-        {hint && <span class="font-normal text-pine-ink/50"> · {hint}</span>}
+        {hint && <span class="font-normal text-pine-ink/65"> · {hint}</span>}
       </label>
       <div class="mt-2">{children}</div>
       {error && (

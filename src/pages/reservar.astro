@@ -40,10 +40,15 @@ const photos = Object.fromEntries(
   <section class="wrap relative z-20 -mt-32" aria-labelledby="step-title">
     <div class={card}>
       <BookingFlow client:only="preact" photos={photos}>
-        <p slot="fallback" class="py-16 text-center text-pine-ink/60">Cargando turnos disponibles…</p>
+        <p
+          slot="fallback"
+          class="min-h-[75rem] py-16 text-center text-pine-ink/65 sm:min-h-[76rem] lg:min-h-[47rem]"
+        >
+          Cargando turnos disponibles…
+        </p>
       </BookingFlow>
       <noscript>
-        <p class="text-pine-ink/60">Para reservar online necesitás activar JavaScript.</p>
+        <p class="text-pine-ink/65">Para reservar online necesitás activar JavaScript.</p>
       </noscript>
     </div>
   </section>

@@ -34,7 +34,7 @@ export default function QuickBook() {
             <h2 class="mt-3 font-display font-normal text-[1.75rem] leading-8 tracking-[-0.03em] text-pine-ink sm:text-[2.125rem] sm:leading-10">
               ¿Qué te hacés hoy?
             </h2>
-            <p class="mt-1 text-small text-pine-ink/60">Podés combinar más de uno.</p>
+            <p class="mt-1 text-small text-pine-ink/65">Podés combinar más de uno.</p>
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export default function QuickBook() {
                     <span class="block font-display text-small font-medium text-pine-ink">
                       {s.name}
                     </span>
-                    <span class="mt-0.5 block font-body tabular-nums text-[0.75rem] text-pine-ink/55">
+                    <span class="mt-0.5 block font-body tabular-nums text-[0.75rem] text-pine-ink/65">
                       {formatDuration(s.durationMin)} · {formatARS(s.priceARS)}
                     </span>
                   </span>
@@ -130,7 +130,7 @@ export default function QuickBook() {
         class={`group flex h-14 items-center justify-center gap-3 rounded-full font-display font-semibold transition-[transform,background-color] duration-300 ease-out lg:col-span-3 ${
           selected.length
             ? "bg-forest-800 text-cream-50 hover:bg-forest-700 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0"
-            : "pointer-events-none bg-cream-300 text-pine-ink/50"
+            : "pointer-events-none bg-cream-300 text-pine-ink/65"
         }`}
       >
         Continuar
