@@ -57,7 +57,7 @@ export default function MyBookings() {
         class={`flex flex-col gap-4 rounded-2xl bg-white p-4 ring-1 ring-cream-300 sm:flex-row sm:items-center sm:gap-6 sm:p-5 ${isPast ? "opacity-55" : ""}`}
       >
         <div
-          class={`grid size-18 shrink-0 place-items-center content-center rounded-xl ${isPast ? "bg-cream-200 text-pine-ink" : "bg-forest-800 text-cream-50"}`}
+          class={`flex w-20 shrink-0 flex-col items-center gap-1 rounded-xl py-3.5 ${isPast ? "bg-cream-200 text-pine-ink" : "bg-forest-800 text-cream-50"}`}
           aria-hidden="true"
         >
           <span class="text-[0.6875rem] font-medium uppercase tracking-[0.08em] opacity-70">
