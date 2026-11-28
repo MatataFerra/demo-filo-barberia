@@ -1,0 +1,48 @@
+---
+import type { Service } from "@/lib/schemas";
+import { formatARS, formatDuration } from "@/lib/pricing";
+
+interface Props {
+  label: string;
+  services: readonly Service[];
+  /** Show duration and link each row to the booking flow. */
+  detailed?: boolean;
+}
+const { label, services, detailed = false } = Astro.props;
+---
+
+<div>
+  <h3 class="text-label font-medium">{label}</h3>
+  <ul class="mt-3">
+    {
+      services.map((service) => (
+        <li class="border-b border-line">
+          <a
+            href={`/reservar?servicio=${service.id}`}
+            class="group flex min-h-16 items-start justify-between gap-4 py-3"
+            aria-label={`Reservar ${service.name}, ${formatARS(service.priceARS)}`}
+          >
+            <span>
+              <span class="flex items-center gap-2 font-medium">
+                {service.name}
+                <span
+                  aria-hidden="true"
+                  class="text-accent opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                >
+                  →
+                </span>
+              </span>
+              <span class="block text-muted">
+                {detailed ? service.description : formatDuration(service.durationMin)}
+              </span>
+              {detailed && (
+                <span class="block text-small text-muted">{formatDuration(service.durationMin)}</span>
+              )}
+            </span>
+            <span class="tabular-nums font-medium">{formatARS(service.priceARS)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

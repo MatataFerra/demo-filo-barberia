@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 const site = process.env.PUBLIC_SITE_URL ?? "https://filo-barberia.vercel.app";
-const EXCLUDED = ["/mis-turnos", "/404"];
+const EXCLUDED = ["/mis-turnos", "/404", "/creditos"];
 
 export default defineConfig({
   site,

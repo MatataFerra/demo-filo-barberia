@@ -1,0 +1,30 @@
+---
+import { PHOTO_CREDITS } from "@/data/credits";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Créditos de fotografías"
+  description="Créditos de las fotografías usadas en el sitio de Filo Barbería."
+  noindex
+  showClose={false}
+>
+  <section class="py-16 md:py-24">
+    <div class="wrap max-w-3xl">
+      <h1 class="text-[2rem] leading-[2.3125rem] tracking-tight md:text-h1">Créditos de fotografías</h1>
+      <p class="mt-4 text-muted">Fotografías vía Unsplash, bajo la licencia de Unsplash.</p>
+      <ul class="mt-10 border-t border-line">
+        {
+          PHOTO_CREDITS.map((credit) => (
+            <li class="flex justify-between gap-6 border-b border-line py-3">
+              <span class="text-muted">{credit.file}</span>
+              <a href={credit.url} class="link-draw font-medium" rel="noopener" target="_blank">
+                {credit.author}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

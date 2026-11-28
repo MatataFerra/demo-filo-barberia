@@ -1,4 +1,206 @@
 ---
-import "@/styles/global.css";
+import { Image } from "astro:assets";
+import Button from "@/components/Button.astro";
+import Hours from "@/components/Hours.astro";
+import OpenNow from "@/components/OpenNow.astro";
+import ServiceRows from "@/components/ServiceRows.astro";
+import { BARBERS } from "@/data/barbers";
+import { BUSINESS } from "@/data/business";
+import { SERVICES_BY_ID } from "@/data/services";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { barberShopJsonLd } from "@/lib/seo";
+import { formatARS } from "@/lib/pricing";
+import bruno from "@/assets/photos/barbero-bruno.jpg";
+import joaquin from "@/assets/photos/barbero-joaquin.jpg";
+import tomas from "@/assets/photos/barbero-tomas.jpg";
+import fade from "@/assets/photos/corte-fade.jpg";
+import hero from "@/assets/photos/hero-salon.jpg";
+import tools from "@/assets/photos/herramientas.jpg";
+import visit from "@/assets/photos/visit-silla.jpg";
+
+/*
+ * kind: place · deal: nav-split, footer-visit, colour-band, buttons block, mark arc,
+ * offer tall-small, place trio, moment address. Photographs: Unsplash stand-ins.
+ */
+
+const cuts = [SERVICES_BY_ID.corte, SERVICES_BY_ID["corte-lavado"], SERVICES_BY_ID.combo];
+const beard = [SERVICES_BY_ID.barba, SERVICES_BY_ID.afeitado, SERVICES_BY_ID.cejas];
+
+const team = [
+  { barber: BARBERS[0], photo: tomas, span: "md:col-span-5", ratio: "aspect-4/5" },
+  { barber: BARBERS[1], photo: joaquin, span: "md:col-span-4", ratio: "aspect-square" },
+  { barber: BARBERS[2], photo: bruno, span: "md:col-span-3", ratio: "aspect-4/3" },
+];
 ---
-<html lang="es"><head><meta charset="utf-8" /><title>Filo</title></head><body class="p-8 text-2xl">Filo Barbería</body></html>
+
+<BaseLayout
+  title="Filo Barbería · Barbería en San Clemente del Tuyú"
+  description={BUSINESS.description}
+  path="/"
+  current="inicio"
+  jsonLd={[barberShopJsonLd(Astro.site)]}
+>
+  <!-- Hero: the place hero, photograph full-bleed, words on the ground below -->
+  <section class="flex h-[calc(100svh-var(--spacing-nav))] min-h-[34rem] flex-col pb-bar md:pb-0">
+    <div class="relative min-h-0 flex-1">
+      <Image
+        src={hero}
+        alt="Sillones de barbero de cuero negro frente a una pared de ladrillo"
+        widths={[640, 960, 1440, 1920, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 size-full object-cover"
+      />
+    </div>
+    <div class="wrap grid gap-5 py-6 md:grid-cols-12 md:gap-6 md:py-10">
+      <h1 class="text-[2rem] leading-[2.3125rem] tracking-tight text-balance md:col-span-6 md:text-h1">
+        Barbería en San Clemente del Tuyú
+      </h1>
+      <div class="md:col-span-6">
+        <p class="text-[1.125rem] leading-7 text-muted md:text-lead">
+          Corte clásico {formatARS(SERVICES_BY_ID.corte.priceARS)}. Abrimos de martes a sábado.
+        </p>
+        <Button href="/reservar" size="lg" class="mt-6 hidden md:inline-flex">Reservar turno</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit: screen two, the address set large -->
+  <section id="visit" data-place="visit" class="py-24 md:py-30" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title" class="text-[1.5rem] leading-[1.875rem] tracking-tight md:text-h2">
+        Dónde estamos
+      </h2>
+      <p class="mt-4 text-[2.75rem] leading-[1.02] tracking-[-0.03em] text-balance md:text-moment">
+        <a href={BUSINESS.mapUrl} class="link-draw" target="_blank" rel="noopener">
+          {BUSINESS.address.street}, {BUSINESS.address.locality}
+        </a>
+      </p>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        <div class="bg-surface p-6 md:col-span-6 md:p-12">
+          <OpenNow />
+          <div class="mt-6 grid gap-8">
+            <div>
+              <p class="text-[1.125rem] leading-7 md:text-lead">
+                {BUSINESS.address.street}<br />
+                {BUSINESS.address.locality}, {BUSINESS.address.region}
+              </p>
+              <Button
+                href={BUSINESS.mapUrl}
+                variant="secondary"
+                class="mt-6"
+                target="_blank"
+                rel="noopener"
+              >
+                Ver cómo llegar
+              </Button>
+            </div>
+            <Hours />
+          </div>
+        </div>
+        <a
+          href={BUSINESS.mapUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label="Ver cómo llegar a Filo Barbería"
+          class="group block overflow-hidden md:col-span-6"
+        >
+          <Image
+            src={visit}
+            alt="Sillón de barbero negro y cromado en el salón"
+            widths={[400, 600, 900, 1200]}
+            sizes="(min-width: 768px) 588px, 100vw"
+            class="aspect-4/3 size-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-103"
+          />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer: services and prices, tall-small composition -->
+  <section id="servicios" class="bg-surface py-24 md:py-30" aria-labelledby="offer-title">
+    <div class="wrap">
+      <div class="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between">
+        <h2 id="offer-title" class="text-[1.5rem] leading-[1.875rem] tracking-tight md:text-h2">
+          Servicios y precios
+        </h2>
+        <p class="text-muted">
+          Siete servicios, de 15 a 60 minutos.
+          <a href="/servicios" class="link-draw ml-2 font-medium text-ink">Ver todos los servicios →</a>
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-12 md:grid-cols-12 md:gap-6">
+        <div class="grid gap-10 sm:grid-cols-2 sm:gap-6 md:col-span-6">
+          <ServiceRows label="Cortes" services={cuts} />
+          <ServiceRows label="Barba y extras" services={beard} />
+        </div>
+        <div class="grid grid-cols-2 items-end gap-3 sm:gap-6 md:col-span-6">
+          <a href="/servicios" aria-label="Ver todos los servicios" class="group block overflow-hidden">
+            <Image
+              src={fade}
+              alt="Barbero haciendo un degradé con máquina"
+              widths={[320, 480, 720]}
+              sizes="(min-width: 768px) 282px, 50vw"
+              class="aspect-4/5 w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-103"
+            />
+          </a>
+          <a href="/servicios" tabindex="-1" aria-hidden="true" class="group block overflow-hidden">
+            <Image
+              src={tools}
+              alt=""
+              widths={[320, 480, 720]}
+              sizes="(min-width: 768px) 282px, 50vw"
+              class="aspect-square w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-103"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The place: the team, offset trio -->
+  <section id="equipo" class="py-24 md:py-30" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between">
+        <h2 id="team-title" class="text-[1.5rem] leading-[1.875rem] tracking-tight md:text-h2">
+          El equipo de Filo
+        </h2>
+        <p class="text-muted">
+          {BARBERS.map((b) => b.name.split(" ")[0]).join(", ").replace(/, ([^,]*)$/, " y $1")}. Elegís con quién en la reserva.
+        </p>
+      </div>
+
+      <ul class="mt-14 grid grid-cols-2 items-start gap-3 sm:gap-6 md:grid-cols-12">
+        {
+          team.map(({ barber, photo, span, ratio }, i) => (
+            <li class:list={[span, i === 0 && "col-span-2"]}>
+              <a
+                href={`/reservar?barbero=${barber.id}`}
+                class="group block"
+                aria-label={`Reservar con ${barber.name}, ${barber.role.toLowerCase()}`}
+              >
+                <div class="overflow-hidden">
+                  <Image
+                    src={photo}
+                    alt={`${barber.name} trabajando en la barbería`}
+                    widths={[320, 480, 720, 960]}
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                    class:list={[
+                      ratio,
+                      "w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-103",
+                    ]}
+                  />
+                </div>
+                <p class="mt-4 text-name font-medium">{barber.name}</p>
+                <p class="text-muted">{barber.role}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import ServiceRows from "@/components/ServiceRows.astro";
+import { SERVICES_BY_ID } from "@/data/services";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { breadcrumbJsonLd, offerCatalogJsonLd } from "@/lib/seo";
+import beard from "@/assets/photos/detalle-barba.jpg";
+import razor from "@/assets/photos/detalle-navaja.jpg";
+import comb from "@/assets/photos/detalle-peine.jpg";
+import scissors from "@/assets/photos/detalle-tijera.jpg";
+
+const groups = [
+  {
+    label: "Cortes",
+    services: [SERVICES_BY_ID.corte, SERVICES_BY_ID["corte-lavado"], SERVICES_BY_ID.infantil],
+  },
+  {
+    label: "Barba y afeitado",
+    services: [SERVICES_BY_ID.barba, SERVICES_BY_ID.afeitado, SERVICES_BY_ID.combo],
+  },
+  { label: "Extras", services: [SERVICES_BY_ID.cejas] },
+];
+
+const details = [
+  { src: scissors, alt: "Corte con tijera y peine" },
+  { src: comb, alt: "Tijera de entresacar sobre el peine" },
+  { src: beard, alt: "Recorte de barba con tijera" },
+  { src: razor, alt: "Afeitado con navaja y toalla caliente" },
+];
+---
+
+<BaseLayout
+  title="Servicios y precios"
+  description="Precios de Filo Barbería en San Clemente del Tuyú: corte clásico $12.000, corte y barba $18.000, afeitado con navaja $10.000. Reservá online."
+  current="servicios"
+  jsonLd={[
+    offerCatalogJsonLd(Astro.site),
+    breadcrumbJsonLd(Astro.site, [{ name: "Servicios y precios", path: "/servicios" }]),
+  ]}
+>
+  <section class="py-20 md:py-28" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav aria-label="Migas de pan" class="text-small text-muted">
+        <ol class="flex gap-2">
+          <li><a href="/" class="link-draw">Inicio</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Servicios</li>
+        </ol>
+      </nav>
+      <div class="mt-6 grid gap-5 md:grid-cols-12 md:gap-6">
+        <h1 class="text-[2rem] leading-[2.3125rem] tracking-tight md:col-span-6 md:text-h1">
+          Servicios y precios
+        </h1>
+        <p class="text-[1.125rem] leading-7 text-muted md:col-span-6 md:text-lead">
+          Precios finales en pesos. Podés combinar servicios en un mismo turno y pagás en el local.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-6">
+        {groups.map((group) => <ServiceRows label={group.label} services={group.services} detailed />)}
+      </div>
+
+      <ul class="mt-20 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4" aria-label="Detalles del trabajo">
+        {
+          details.map((photo) => (
+            <li class="overflow-hidden">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[240, 360, 560]}
+                sizes="(min-width: 768px) 282px, 50vw"
+                class="aspect-square w-full object-cover"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
