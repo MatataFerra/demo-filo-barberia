@@ -5,7 +5,7 @@ import { SERVICES_BY_ID } from "@/data/services";
 import { formatARS, formatDuration, toggleService } from "@/lib/pricing";
 import { ANY_BARBER, type BarberChoice, type ServiceId } from "@/lib/schemas";
 
-const TILES: { id: ServiceId; Icon: typeof Scissors }[] = [
+const TILES: { id: ServiceId; Icon: (p: { class?: string }) => preact.JSX.Element }[] = [
   { id: "corte", Icon: Scissors },
   { id: "combo", Icon: BeardedFace },
   { id: "barba", Icon: Beard },
