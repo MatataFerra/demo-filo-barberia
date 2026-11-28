@@ -10,3 +10,5 @@ coverage/
 
 # design skill local state
 .taste-skill/
+.vercel
+.env*
