@@ -25,6 +25,7 @@ public/              favicon.svg, apple-touch-icon.png, manifest.webmanifest
 ```
 
 ## Fase 0 — Scaffold
+
 1. `git init -b main`, `.gitignore`.
 2. Crear el proyecto Astro (template minimal, TS strict) con pnpm.
 3. Integraciones: `@astrojs/preact`, `@astrojs/sitemap`, `tailwindcss` + `@tailwindcss/vite`.
@@ -34,6 +35,7 @@ public/              favicon.svg, apple-touch-icon.png, manifest.webmanifest
 7. Commit `chore: scaffold astro + preact + tailwind v4`.
 
 ## Fase 1 — Dominio y lógica (TDD)
+
 1. `schemas.ts` + `data/*` (negocio, servicios, barberos) validados por tests.
 2. `pricing.ts`: total, duración, exclusiones, `formatARS`.
 3. `availability.ts`: PRNG (mulberry32 + hash de la seed), franjas por día, ocupación, encaje de la duración, horizonte de 14 días, margen de 1 h, días cerrados, "Sin preferencia" y asignación, merge con las reservas guardadas.
@@ -43,12 +45,14 @@ public/              favicon.svg, apple-touch-icon.png, manifest.webmanifest
 7. Commit `feat: domain logic for services, availability and bookings`.
 
 ## Fase 2 — Dirección de diseño
+
 1. Invocar la skill **design-taste-frontend**: tipografía, paleta, escala de espaciado, layout por sección y micro-interacciones.
 2. Volcar los tokens en `@theme` (`global.css`).
 3. Buscar y descargar las fotos de Unsplash a `src/assets/` y registrar los créditos.
 4. Commit `feat: design tokens and assets`.
 
 ## Fase 3 — Layout, SEO base y páginas estáticas
+
 1. `BaseLayout.astro` + `Seo.astro` (title, description, canonical, OG, Twitter, `noindex` opcional) + `JsonLd.astro`.
 2. `Header` y `Footer` (horarios, dirección, WhatsApp, créditos).
 3. `/`: hero, servicios destacados, equipo, ubicación/horarios, CTA. JSON-LD `BarberShop`.
@@ -57,6 +61,7 @@ public/              favicon.svg, apple-touch-icon.png, manifest.webmanifest
 6. Commit `feat: layout, seo and static pages`.
 
 ## Fase 4 — Isla de reserva
+
 1. `/reservar` con `<BookingFlow client:load />`. El estado es un `useReducer` con pasos tipados.
 2. Paso 1: servicios con las exclusiones y la barra de resumen.
 3. Paso 2: barberos + "Sin preferencia".
@@ -67,10 +72,12 @@ public/              favicon.svg, apple-touch-icon.png, manifest.webmanifest
 8. Commit `feat: booking flow island`.
 
 ## Fase 5 — Mis turnos
+
 1. `/mis-turnos` (`noindex`) con `<MyBookings client:load />`: lista, cancelar con confirmación y estado vacío.
 2. Commit `feat: my bookings page`.
 
 ## Fase 6 — Verificación y pulido
+
 1. Playwright manual: recorrer el flujo completo en mobile (375 px) y desktop, reservar, verificar que el turno queda ocupado, cancelar y verificar que se libera.
 2. Correr el checker de la skill de diseño y corregir lo que marque.
 3. Lighthouse ≥ 95 en las 4 categorías; validar el JSON-LD; revisar `sitemap-index.xml` y `robots.txt` en `dist/`.
@@ -78,4 +85,5 @@ public/              favicon.svg, apple-touch-icon.png, manifest.webmanifest
 5. Commit `chore: polish, a11y and seo verification`.
 
 ## Fase 7 — Deploy (cuando se pida)
+
 - Crear el repo remoto con `gh` y el proyecto en Vercel, y setear `PUBLIC_SITE_URL`.

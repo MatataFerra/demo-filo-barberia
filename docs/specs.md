@@ -14,44 +14,45 @@ Demo web de una barbería ficticia con sistema de turnos y precios. Sin backend:
 
 ## 2. Stack
 
-| Área | Elección |
-|---|---|
-| Framework | Astro, `output: 'static'` |
-| Islas interactivas | Preact (`@astrojs/preact`) |
-| Estilos | Tailwind CSS v4 vía `@tailwindcss/vite`, tema con `@theme`, solo utilidades del framework |
-| Lenguaje | TypeScript (strict) |
-| Validación | Zod |
-| SEO | `@astrojs/sitemap`, `robots.txt`, meta/OG/Twitter, JSON-LD |
-| Imágenes | `astro:assets` (AVIF/WebP), fotos de Unsplash guardadas localmente |
-| Tests | Vitest (solo lógica pura) |
-| Lint/format | Biome |
-| Paquetes | pnpm |
-| VCS | git, rama `main`, Conventional Commits; repo solo local por ahora |
-| Deploy | Vercel (estático). `site` = `PUBLIC_SITE_URL` con fallback `https://filo-barberia.vercel.app` |
+| Área               | Elección                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| Framework          | Astro, `output: 'static'`                                                                     |
+| Islas interactivas | Preact (`@astrojs/preact`)                                                                    |
+| Estilos            | Tailwind CSS v4 vía `@tailwindcss/vite`, tema con `@theme`, solo utilidades del framework     |
+| Lenguaje           | TypeScript (strict)                                                                           |
+| Validación         | Zod                                                                                           |
+| SEO                | `@astrojs/sitemap`, `robots.txt`, meta/OG/Twitter, JSON-LD                                    |
+| Imágenes           | `astro:assets` (AVIF/WebP), fotos de Unsplash guardadas localmente                            |
+| Tests              | Vitest (solo lógica pura)                                                                     |
+| Lint/format        | Biome                                                                                         |
+| Paquetes           | pnpm                                                                                          |
+| VCS                | git, rama `main`, Conventional Commits; repo solo local por ahora                             |
+| Deploy             | Vercel (estático). `site` = `PUBLIC_SITE_URL` con fallback `https://filo-barberia.vercel.app` |
 
 ## 3. Páginas
 
-| Ruta | Contenido | Indexable |
-|---|---|---|
-| `/` | Hero, servicios destacados, equipo, ubicación/horarios, CTA a reservar | Sí |
-| `/servicios` | Catálogo completo con precio y duración | Sí |
-| `/reservar` | Isla Preact con el flujo de reserva (incluye estado de confirmación) | Sí |
-| `/mis-turnos` | Isla Preact: reservas guardadas en este navegador, con cancelación | No (`noindex`, fuera del sitemap) |
-| `/404` | Página no encontrada | No |
+| Ruta          | Contenido                                                              | Indexable                         |
+| ------------- | ---------------------------------------------------------------------- | --------------------------------- |
+| `/`           | Hero, servicios destacados, equipo, ubicación/horarios, CTA a reservar | Sí                                |
+| `/servicios`  | Catálogo completo con precio y duración                                | Sí                                |
+| `/reservar`   | Isla Preact con el flujo de reserva (incluye estado de confirmación)   | Sí                                |
+| `/mis-turnos` | Isla Preact: reservas guardadas en este navegador, con cancelación     | No (`noindex`, fuera del sitemap) |
+| `/404`        | Página no encontrada                                                   | No                                |
 
 ## 4. Catálogo
 
-| id | Servicio | Duración | Precio |
-|---|---|---|---|
-| `corte` | Corte clásico | 30 min | $12.000 |
-| `corte-lavado` | Corte + lavado | 45 min | $15.000 |
-| `barba` | Arreglo de barba | 30 min | $8.000 |
-| `afeitado` | Afeitado con navaja | 30 min | $10.000 |
-| `combo` | Corte + barba (combo) | 60 min | $18.000 |
-| `infantil` | Corte infantil (−12) | 30 min | $9.000 |
-| `cejas` | Perfilado de cejas | 15 min | $4.000 |
+| id             | Servicio              | Duración | Precio  |
+| -------------- | --------------------- | -------- | ------- |
+| `corte`        | Corte clásico         | 30 min   | $12.000 |
+| `corte-lavado` | Corte + lavado        | 45 min   | $15.000 |
+| `barba`        | Arreglo de barba      | 30 min   | $8.000  |
+| `afeitado`     | Afeitado con navaja   | 30 min   | $10.000 |
+| `combo`        | Corte + barba (combo) | 60 min   | $18.000 |
+| `infantil`     | Corte infantil (−12)  | 30 min   | $9.000  |
+| `cejas`        | Perfilado de cejas    | 15 min   | $4.000  |
 
 **Reglas:**
+
 - Se pueden elegir varios servicios; precio y duración se suman.
 - Exclusiones mutuas (no se duplica el corte ni la barba):
   - `combo` excluye `corte`, `corte-lavado`, `barba`, `infantil`.
@@ -75,6 +76,7 @@ Stepper de 5 pasos, con navegación atrás/adelante y el estado conservado:
 5. **Resumen y confirmar:** servicios, barbero, fecha/hora, total, "Pagás en el local".
 
 **Tras confirmar:** se guarda en `localStorage` y se muestra un estado de confirmación con:
+
 - **Agregar al calendario**: descarga un `.ics` generado en el cliente.
 - **Ver mis turnos**: link a `/mis-turnos`.
 
