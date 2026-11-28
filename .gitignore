@@ -7,3 +7,6 @@ dist/
 .DS_Store
 .vercel/
 coverage/
+
+# design skill local state
+.taste-skill/

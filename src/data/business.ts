@@ -11,17 +11,13 @@ export const BUSINESS = {
   description:
     "Barbería en San Clemente del Tuyú. Cortes, barba y afeitado con navaja. Reservá tu turno online en menos de un minuto.",
   address: {
-    street: "Calle 3 Nº 2150",
+    street: "Calle 3",
     locality: "San Clemente del Tuyú",
     region: "Buenos Aires",
-    postalCode: "B7105",
     country: "AR",
   },
-  geo: { latitude: -36.3574, longitude: -56.7226 },
-  phone: "+54 9 2252 55-0123",
-  phoneHref: "+5492252550123",
-  whatsappHref: "https://wa.me/5492252550123",
-  instagram: "https://instagram.com/filo.barberia",
+  mapUrl: "https://www.openstreetmap.org/search?query=Calle%203%20San%20Clemente%20del%20Tuy%C3%BA",
+  email: "hola@filo-barberia.example",
   timeZone: "America/Argentina/Buenos_Aires",
   /** JS getDay(): 0 = domingo … 6 = sábado. */
   openDays: [2, 3, 4, 5, 6] as readonly number[],
@@ -29,7 +25,7 @@ export const BUSINESS = {
     { start: 10 * 60, end: 13 * 60 },
     { start: 14 * 60, end: 20 * 60 },
   ] as readonly Shift[],
-  hoursLabel: "Martes a sábado · 10 a 13 y 14 a 20 h",
+  hoursLabel: "Martes a sábado de 10 a 13 y de 14 a 20 h",
   seasonNote: "En temporada de verano ampliamos horarios.",
   priceRange: "$$",
 } as const;

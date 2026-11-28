@@ -5,19 +5,19 @@ export const BARBERS: readonly Barber[] = [
     id: "tomas",
     name: "Tomás Ibarra",
     role: "Cortes clásicos y fades",
-    bio: "Doce años detrás de la silla. Si lo querés prolijo, es con él.",
+    bio: "Doce años detrás de la silla. Degradés prolijos y cortes de siempre.",
   },
   {
     id: "joaquin",
     name: "Joaquín Ledesma",
     role: "Barba y navaja",
-    bio: "Toalla caliente, pulso firme y la mejor charla de la costa.",
+    bio: "Afeitado con toalla caliente y perfilado de barba a navaja.",
   },
   {
-    id: "martina",
-    name: "Martina Sosa",
+    id: "bruno",
+    name: "Bruno Sosa",
     role: "Texturas y cortes modernos",
-    bio: "Tijera, texturizado y estilos que crecen bien.",
+    bio: "Tijera, texturizado y cortes que crecen bien entre visita y visita.",
   },
 ];
 

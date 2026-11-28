@@ -22,7 +22,7 @@ describe("simulated occupancy", () => {
   });
 
   it("differs between barbers and days", () => {
-    expect(simulatedBusy("tomas", WEDNESDAY)).not.toEqual(simulatedBusy("martina", WEDNESDAY));
+    expect(simulatedBusy("tomas", WEDNESDAY)).not.toEqual(simulatedBusy("bruno", WEDNESDAY));
     expect(simulatedBusy("tomas", WEDNESDAY)).not.toEqual(simulatedBusy("tomas", "2026-12-03"));
   });
 

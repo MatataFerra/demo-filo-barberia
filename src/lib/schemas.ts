@@ -21,7 +21,7 @@ export const serviceSchema = z.object({
 });
 export type Service = z.infer<typeof serviceSchema>;
 
-export const barberIdSchema = z.enum(["tomas", "joaquin", "martina"]);
+export const barberIdSchema = z.enum(["tomas", "joaquin", "bruno"]);
 export type BarberId = z.infer<typeof barberIdSchema>;
 export const ANY_BARBER = "any" as const;
 export type BarberChoice = BarberId | typeof ANY_BARBER;

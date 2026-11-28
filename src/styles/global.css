@@ -1,1 +1,91 @@
 @import "tailwindcss";
+
+/*
+ * Filo Barbería — design tokens (taste-skill deal, kind: place)
+ * palette: brand (bone #F7F3EC, ink #2A2622, oxblood accent #8E2B1F) · type: Albert Sans
+ * nav-split · footer-visit · colour-band · buttons block · mark arc · offer tall-small · place trio · moment address
+ */
+@theme {
+  --font-sans: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #f7f3ec;
+  --color-surface: #ede6da;
+  --color-ink: #2a2622;
+  --color-muted: #665e55;
+  --color-line: #dad3c8;
+  --color-accent: #8e2b1f;
+  --color-accent-hover: #7a2419;
+  --color-accent-ink: #f7f3ec;
+  --color-inv-muted: #e9d9d5;
+
+  /* place type scale (1440 / 390 handled with responsive variants) */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.875rem;
+  --text-name: 1.25rem;
+  --text-name--line-height: 1.75rem;
+  --text-h2: 2rem;
+  --text-h2--line-height: 2.5rem;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.3125rem;
+  --text-h1--letter-spacing: -0.025em;
+  --text-moment: clamp(3rem, 7vw, 6.5rem);
+  --text-moment--line-height: 1.02;
+  --text-moment--letter-spacing: -0.03em;
+  --text-wordmark: min(12vw, 10.5rem);
+  --text-wordmark--line-height: 0.9;
+  --text-wordmark--letter-spacing: -0.04em;
+
+  --spacing-nav: 4.5rem;
+  --spacing-bar: 4.5rem;
+  --container-wrap: 75rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shared page column: 1200px with 24px gutters on phones, 48px on tablets. */
+@utility wrap {
+  width: min(100% - 3rem, var(--container-wrap));
+  margin-inline: auto;
+  @media (width >= 40rem) {
+    width: min(100% - 6rem, var(--container-wrap));
+  }
+}
+
+/* Underline that draws on hover (links and nav words). */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 240ms var(--ease-out);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--spacing-nav);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-body text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  ::selection {
+    @apply bg-accent text-accent-ink;
+  }
+}
