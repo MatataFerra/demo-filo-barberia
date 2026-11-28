@@ -16,6 +16,9 @@ interface Props {
   current?: "inicio" | "servicios" | "reservar" | "mis-turnos";
   showClose?: boolean;
   showPhoneBar?: boolean;
+  /** Page draws its own header and footer (home v2). */
+  bare?: boolean;
+  themeColor?: string;
 }
 
 const {
@@ -27,6 +30,8 @@ const {
   current,
   showClose = true,
   showPhoneBar = true,
+  bare = false,
+  themeColor = "#f7f3ec",
 } = Astro.props;
 
 const canonical = absoluteUrl(path, Astro.site);
@@ -66,13 +71,13 @@ const fullTitle = path === "/" ? title : `${title} · ${BUSINESS.name}`;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#f7f3ec" />
+    <meta name="theme-color" content={themeColor} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=swap"
       rel="stylesheet"
     />
 
@@ -90,11 +95,19 @@ const fullTitle = path === "/" ? title : `${title} · ${BUSINESS.name}`;
     >
       Saltar al contenido
     </a>
-    <Header current={current} />
-    <main id="contenido" class="pt-nav">
-      <slot />
-    </main>
-    <Footer showClose={showClose} />
-    {showPhoneBar && <PhoneBar />}
+    {
+      bare ? (
+        <slot />
+      ) : (
+        <>
+          <Header current={current} />
+          <main id="contenido" class="pt-nav">
+            <slot />
+          </main>
+          <Footer showClose={showClose} />
+          {showPhoneBar && <PhoneBar />}
+        </>
+      )
+    }
   </body>
 </html>

@@ -1,0 +1,32 @@
+---
+/** "Abierto / Cerrado" pill, computed in the browser from the business hours. */
+import { BUSINESS } from "@/data/business";
+const config = JSON.stringify({ openDays: BUSINESS.openDays, shifts: BUSINESS.shifts });
+---
+
+<span
+  class="inline-flex h-10 items-center gap-2 rounded-full bg-forest-950/45 px-4 text-small ring-1 ring-white/15 backdrop-blur"
+  data-status
+  data-config={config}
+>
+  <span class="size-2 rounded-full bg-sage-400" data-dot aria-hidden="true"></span>
+  <span data-text>Martes a sábado</span>
+</span>
+
+<script>
+  interface Config {
+    openDays: number[];
+    shifts: { start: number; end: number }[];
+  }
+  for (const el of document.querySelectorAll<HTMLElement>("[data-status]")) {
+    const { openDays, shifts } = JSON.parse(el.dataset.config ?? "{}") as Config;
+    const now = new Date();
+    const m = now.getHours() * 60 + now.getMinutes();
+    const open =
+      openDays.includes(now.getDay()) && shifts.some((s) => m >= s.start && m < s.end);
+    const text = el.querySelector("[data-text]");
+    const dot = el.querySelector("[data-dot]");
+    if (text) text.textContent = open ? "Abierto" : "Cerrado";
+    if (dot && open) dot.className = "size-2 rounded-full bg-mint animate-pulse-dot";
+  }
+</script>

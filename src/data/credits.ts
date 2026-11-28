@@ -36,4 +36,14 @@ export const PHOTO_CREDITS = [
     author: "Mitchell Orr",
     url: "https://unsplash.com/photos/iDbTDUzQTxY",
   },
+  {
+    file: "hero-retrato",
+    author: "Eugene Chystiakov",
+    url: "https://unsplash.com/photos/taZSJ6xmt48",
+  },
+  {
+    file: "barbero-tomas-2",
+    author: "Jeppe Mønster",
+    url: "https://unsplash.com/photos/T_gTN3Po9RQ",
+  },
 ] as const;

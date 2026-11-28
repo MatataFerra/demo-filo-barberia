@@ -103,3 +103,36 @@ describe("slots", () => {
     expect(slots.some((s) => s.available)).toBe(false);
   });
 });
+
+describe("next free slot and weekly counts", () => {
+  it("returns the first available slot", async () => {
+    const { nextFreeSlot } = await import("@/lib/availability");
+    expect(nextFreeSlot("tomas", 30, { now, occupancyRate: 0 })).toEqual({
+      dateKey: TUESDAY,
+      minutes: 10 * 60,
+      barberId: "tomas",
+    });
+  });
+
+  it("skips to the next open day when today is full", async () => {
+    const { nextFreeSlot } = await import("@/lib/availability");
+    const late = new Date(2026, 11, 5, 19, 30); // sábado tarde → martes
+    expect(nextFreeSlot("any", 30, { now: late, occupancyRate: 0 })?.dateKey).toBe("2026-12-08");
+  });
+
+  it("counts free slots per open day", async () => {
+    const { freeSlotsByDay } = await import("@/lib/availability");
+    const counts = freeSlotsByDay("tomas", 5, { now, occupancyRate: 0 });
+    expect(counts).toHaveLength(5);
+    expect(counts[1]).toEqual({ dateKey: WEDNESDAY, free: 18 });
+  });
+});
+
+describe("relative labels", () => {
+  it("formats today, tomorrow and later days", async () => {
+    const { relativeSlotLabel } = await import("@/lib/relative");
+    expect(relativeSlotLabel(TUESDAY, 930, now)).toBe("hoy 15:30");
+    expect(relativeSlotLabel(WEDNESDAY, 600, now)).toBe("mañana 10:00");
+    expect(relativeSlotLabel("2026-12-04", 690, now)).toMatch(/^vie 4 · 11:30$/);
+  });
+});

@@ -5,7 +5,7 @@ import { EXCLUSIONS, SERVICES_BY_ID } from "@/data/services";
 import { getBookableDays, getSlots, hasAvailability, type Slot } from "@/lib/availability";
 import { formatLongDate, formatTime, fromDateKey } from "@/lib/dates";
 import { buildIcs } from "@/lib/ics";
-import { formatARS, formatDuration, totalDuration, totalPrice } from "@/lib/pricing";
+import { formatARS, formatDuration, toggleService, totalDuration, totalPrice } from "@/lib/pricing";
 import {
   ANY_BARBER,
   type BarberChoice,
@@ -13,6 +13,7 @@ import {
   barberIdSchema,
   type CustomerInput,
   customerSchema,
+  type ServiceId,
   serviceIdSchema,
 } from "@/lib/schemas";
 import { readBookings, saveBooking } from "@/lib/storage";
@@ -37,11 +38,18 @@ const secondaryBtn =
 
 function presetFromUrl() {
   const params = new URLSearchParams(window.location.search);
-  const service = serviceIdSchema.safeParse(params.get("servicio"));
-  const barber = barberIdSchema.safeParse(params.get("barbero"));
+  const serviceIds = (params.get("servicio") ?? "")
+    .split(",")
+    .flatMap((raw) => {
+      const r = serviceIdSchema.safeParse(raw);
+      return r.success ? [r.data] : [];
+    })
+    .reduce<ServiceId[]>((acc, id) => toggleService(acc, id), []);
+  const rawBarber = params.get("barbero");
+  const barber = barberIdSchema.safeParse(rawBarber);
   return {
-    serviceIds: service.success ? [service.data] : [],
-    barber: barber.success ? barber.data : null,
+    serviceIds,
+    barber: rawBarber === ANY_BARBER ? ANY_BARBER : barber.success ? barber.data : null,
   };
 }
 

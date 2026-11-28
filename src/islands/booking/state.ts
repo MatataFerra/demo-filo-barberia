@@ -46,10 +46,14 @@ export function initialState(preset?: {
   serviceIds?: ServiceId[];
   barber?: BarberChoice | null;
 }): BookingState {
+  const serviceIds = preset?.serviceIds ?? [];
+  const barber = preset?.barber ?? null;
+  // Deep links from the home widget skip the steps already answered.
+  const step: StepId = serviceIds.length === 0 ? 1 : barber ? 3 : 2;
   return {
-    step: 1,
-    serviceIds: preset?.serviceIds ?? [],
-    barber: preset?.barber ?? null,
+    step,
+    serviceIds,
+    barber,
     dateKey: null,
     minutes: null,
     assignedBarber: null,

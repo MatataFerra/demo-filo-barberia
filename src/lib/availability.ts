@@ -134,3 +134,37 @@ export function hasAvailability(
 ): boolean {
   return getSlots(dateKey, choice, durationMin, options).some((s) => s.available);
 }
+
+export interface NextSlot {
+  dateKey: string;
+  minutes: number;
+  barberId: BarberId;
+}
+
+/** First free slot from now within the booking horizon, or null. */
+export function nextFreeSlot(
+  choice: BarberChoice,
+  durationMin: number,
+  options: Options,
+): NextSlot | null {
+  for (const day of getBookableDays(options.now)) {
+    if (!day.open) continue;
+    const slot = getSlots(day.dateKey, choice, durationMin, options).find((s) => s.available);
+    if (slot?.barberId)
+      return { dateKey: day.dateKey, minutes: slot.minutes, barberId: slot.barberId };
+  }
+  return null;
+}
+
+/** Free 30-min starts per open day (for the week chart). */
+export function freeSlotsByDay(choice: BarberChoice, days: number, options: Options) {
+  return getBookableDays(options.now)
+    .filter((d) => d.open)
+    .slice(0, days)
+    .map((d) => ({
+      dateKey: d.dateKey,
+      free: getSlots(d.dateKey, choice, BOOKING_RULES.slotStepMin, options).filter(
+        (s) => s.available,
+      ).length,
+    }));
+}
