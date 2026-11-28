@@ -1,0 +1,49 @@
+---
+import { getImage } from "astro:assets";
+import BookingFlow from "@/islands/booking/BookingFlow";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import bruno from "@/assets/photos/barbero-bruno.jpg";
+import joaquin from "@/assets/photos/barbero-joaquin.jpg";
+import tomas from "@/assets/photos/barbero-tomas.jpg";
+
+const sources = { tomas, joaquin, bruno };
+const photos = Object.fromEntries(
+  await Promise.all(
+    Object.entries(sources).map(async ([id, src]) => {
+      const img = await getImage({ src, width: 128, height: 128, fit: "cover", format: "webp" });
+      return [id, { src: img.src, width: 64, height: 64 }];
+    }),
+  ),
+);
+---
+
+<BaseLayout
+  title="Reservar turno"
+  description="Reservá tu turno en Filo Barbería, San Clemente del Tuyú: elegí servicio, barbero y horario en menos de un minuto. Pagás en el local."
+  current="reservar"
+  showClose={false}
+  showPhoneBar={false}
+  jsonLd={[breadcrumbJsonLd(Astro.site, [{ name: "Reservar turno", path: "/reservar" }])]}
+>
+  <section class="py-16 md:py-24" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="grid gap-4 md:grid-cols-12 md:gap-6">
+        <h1 id="page-title" class="text-[2rem] leading-[2.3125rem] tracking-tight md:col-span-6 md:text-h1">
+          Reservar turno
+        </h1>
+        <p class="text-[1.125rem] leading-7 text-muted md:col-span-6 md:text-lead">
+          Cinco pasos: servicio, barbero, fecha y hora, tus datos y confirmación. Pagás en el local.
+        </p>
+      </div>
+      <div class="mt-12 md:mt-16">
+        <BookingFlow client:only="preact" photos={photos}>
+          <p slot="fallback" class="text-muted">Cargando turnos disponibles…</p>
+        </BookingFlow>
+        <noscript>
+          <p class="text-muted">Para reservar online necesitás activar JavaScript.</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
