@@ -54,7 +54,7 @@ export default function WeekChart() {
         <dl class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-1">
           <div>
             <dt class="text-small text-sage-300">Turnos libres · próximos 10 días hábiles</dt>
-            <dd class="mt-1 font-mono text-[3.5rem] leading-none tracking-[-0.04em] text-cream-50 tabular-nums">
+            <dd class="mt-1 font-body tabular-nums text-[3.5rem] leading-none tracking-[-0.04em] text-cream-50 tabular-nums">
               {total}
             </dd>
           </div>
@@ -65,7 +65,7 @@ export default function WeekChart() {
             <dd class="mt-1 font-display text-[1.5rem] tracking-[-0.02em] text-cream-50 capitalize">
               {focus &&
                 `${formatWeekdayShort(fromDateKey(focus.dateKey))} ${fromDateKey(focus.dateKey).getDate()}`}
-              <span class="ml-2 font-mono text-[1rem] text-mint tabular-nums">
+              <span class="ml-2 font-body tabular-nums text-[1rem] text-mint tabular-nums">
                 {focus?.free} libres
               </span>
             </dd>
@@ -73,7 +73,7 @@ export default function WeekChart() {
         </dl>
         <a
           href={`/reservar?barbero=${barber}`}
-          class="group mt-10 inline-flex h-12 items-center gap-3 rounded-full bg-cream-50 px-6 font-medium text-pine-ink transition-transform duration-300 motion-safe:hover:-translate-y-0.5"
+          class="group mt-10 inline-flex h-12 items-center gap-3 rounded-full font-display font-semibold bg-cream-50 px-6 text-pine-ink transition-transform duration-300 motion-safe:hover:-translate-y-0.5"
         >
           Elegir horario
           <span
@@ -113,7 +113,7 @@ export default function WeekChart() {
                   class="group relative flex h-full flex-col justify-end"
                 >
                   <span
-                    class={`absolute inset-x-0 -translate-y-7 text-center font-mono text-[0.75rem] tabular-nums transition-opacity duration-200 ${active ? "text-cream-50 opacity-100" : "opacity-0"}`}
+                    class={`absolute inset-x-0 -translate-y-7 text-center font-body tabular-nums text-[0.75rem] tabular-nums transition-opacity duration-200 ${active ? "text-cream-50 opacity-100" : "opacity-0"}`}
                     style={{ bottom: `${pct}%` }}
                   >
                     {d.free}
@@ -135,7 +135,7 @@ export default function WeekChart() {
             return (
               <li
                 key={d.dateKey}
-                class={`text-center font-mono text-[0.6875rem] uppercase ${d.dateKey === todayKey ? "text-cream-50" : "text-sage-300/80"}`}
+                class={`text-center font-body tabular-nums text-[0.6875rem] uppercase ${d.dateKey === todayKey ? "text-cream-50" : "text-sage-300/80"}`}
               >
                 {d.dateKey === todayKey ? "Hoy" : formatWeekdayShort(date)}
                 <span class="block text-[0.8125rem] tabular-nums">{date.getDate()}</span>

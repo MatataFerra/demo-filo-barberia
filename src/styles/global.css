@@ -49,8 +49,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* v2 · home "fintech" direction */
-  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
   --color-forest-950: #08190f;
   --color-forest-900: #0d2418;
   --color-forest-800: #133222;
@@ -64,6 +64,7 @@
   --color-cream-200: #e2dbcc;
   --color-cream-300: #cfc6b4;
   --color-mint: #4ade80;
+  --color-closed: #ef6b5a;
   --color-pine-ink: #0f1f17;
   --text-mega: clamp(3.5rem, 9.2vw, 9.5rem);
   --text-mega--line-height: 0.88;

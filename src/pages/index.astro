@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { Arrow, Beard, Clock, Combo, Mail, Pin, Scissors, Wallet } from "@/components/home/icons";
+import { Arrow, Clock, Mail, Pin, Wallet } from "@/components/home/icons";
 import StatusPill from "@/components/home/StatusPill.astro";
 import { BARBERS_BY_ID } from "@/data/barbers";
 import { BUSINESS } from "@/data/business";
@@ -21,27 +21,7 @@ import chair from "@/assets/photos/visit-silla.jpg";
 const S = SERVICES_BY_ID;
 const comboSaving = S.corte.priceARS + S.barba.priceARS - S.combo.priceARS;
 
-const plans = [
-  {
-    service: S.corte,
-    Icon: Scissors,
-    perks: ["Tijera y máquina", "Terminación a navaja", "Lavado opcional"],
-    featured: false,
-  },
-  {
-    service: S.combo,
-    Icon: Combo,
-    perks: ["Corte clásico completo", "Barba con toalla caliente", "Aceite y bálsamo"],
-    featured: true,
-  },
-  {
-    service: S.barba,
-    Icon: Beard,
-    perks: ["Perfilado y rebaje", "Toalla caliente", "Aceite"],
-    featured: false,
-  },
-];
-const extras = [S["corte-lavado"], S.afeitado, S.infantil, S.cejas];
+const catalog = [S.corte, S.combo, S["corte-lavado"], S.barba, S.afeitado, S.infantil, S.cejas];
 
 const team = [
   { barber: BARBERS_BY_ID.tomas, photo: tomas, position: "object-[50%_20%]" },
@@ -56,7 +36,7 @@ const nav = [
   { href: "#visita", label: "Visitanos" },
 ];
 
-const eyebrow = "font-mono text-[0.6875rem] tracking-[0.2em] uppercase";
+const eyebrow = "font-body text-[0.75rem] font-medium tracking-[0.14em] uppercase";
 const h2 =
   "font-display text-[2.25rem] leading-[1.02] font-normal tracking-[-0.045em] text-balance sm:text-[3.25rem] lg:text-[4rem]";
 ---
@@ -70,7 +50,7 @@ const h2 =
   themeColor="#0d2418"
   jsonLd={[barberShopJsonLd(Astro.site)]}
 >
-  <div class="bg-cream-100 font-display text-pine-ink">
+  <div class="bg-cream-100 font-body text-pine-ink">
     <a
       href="#reserva"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-cream-50 focus:px-4 focus:py-2"
@@ -107,10 +87,10 @@ const h2 =
       <div class="wrap relative z-20 flex h-20 items-center justify-between gap-6 sm:h-24">
         <a
           href="/"
-          class="flex items-start text-[1.125rem] font-medium tracking-[0.42em]"
+          class="flex items-start font-display text-[1.375rem] font-semibold tracking-[0.62em] sm:text-[1.625rem]"
           aria-label="Filo Barbería, inicio"
         >
-          FILO<span class="-ml-1 text-[0.625rem] tracking-normal">®</span>
+          FILO<span class="-ml-2 text-[0.6875rem] font-medium tracking-normal">®</span>
         </a>
         <nav aria-label="Principal" class="hidden lg:block">
           <ul
@@ -121,7 +101,7 @@ const h2 =
                 <li>
                   <a
                     href={item.href}
-                    class="block rounded-full px-4 py-2 text-cream-50/80 transition-colors duration-300 hover:bg-white/10 hover:text-cream-50"
+                    class="block rounded-full px-4 py-2 font-medium text-cream-50/80 transition-colors duration-300 hover:bg-white/10 hover:text-cream-50"
                   >
                     {item.label}
                   </a>
@@ -134,7 +114,7 @@ const h2 =
           <StatusPill />
           <a
             href="/mis-turnos"
-            class="hidden h-10 items-center rounded-full px-4 text-small text-cream-50/80 transition-colors hover:text-cream-50 md:inline-flex"
+            class="hidden h-10 items-center rounded-full px-4 text-small font-medium text-cream-50/80 transition-colors hover:text-cream-50 md:inline-flex"
           >
             Mis turnos
           </a>
@@ -162,7 +142,7 @@ const h2 =
                     <li>
                       <a
                         href={item.href}
-                        class="flex h-14 items-center justify-between rounded-2xl px-4 text-[1.375rem] tracking-[-0.02em] hover:bg-white/5"
+                        class="flex h-14 items-center justify-between rounded-2xl px-4 font-display text-[1.375rem] font-medium tracking-[-0.02em] hover:bg-white/5"
                       >
                         {item.label}
                         <Arrow class="size-5 text-sage-300" />
@@ -173,7 +153,7 @@ const h2 =
               </ul>
               <a
                 href="/reservar"
-                class="mt-2 flex h-14 items-center justify-center rounded-full bg-cream-50 font-medium text-pine-ink"
+                class="mt-2 flex h-14 items-center justify-center rounded-full font-display font-semibold bg-cream-50 text-pine-ink"
               >
                 Reservá tu turno
               </a>
@@ -188,7 +168,7 @@ const h2 =
             Barbería en San Clemente del Tuyú
             <span class="hidden h-px w-20 bg-sage-300/50 sm:block" aria-hidden="true"></span>
           </span>
-          <span class="mt-6 block text-mega font-normal">
+          <span class="mt-6 block font-display text-mega font-normal">
             <span class="block">Buen corte.</span>
             <span class="block text-sage-300">Buen <span class="font-light">día.</span></span>
           </span>
@@ -197,12 +177,12 @@ const h2 =
           class="mt-8 max-w-sm text-[1.125rem] leading-7 text-cream-50/80 sm:text-[1.25rem] sm:leading-8"
         >
           Reservá en un minuto y pagá en el local. Corte clásico{" "}
-          <span class="font-mono text-cream-50">{formatARS(S.corte.priceARS)}</span>.
+          <span class="font-body tabular-nums text-cream-50">{formatARS(S.corte.priceARS)}</span>.
         </p>
         <div class="mt-10 flex flex-wrap items-center gap-3">
           <a
             href="#reserva"
-            class="group inline-flex h-14 items-center gap-4 rounded-full bg-cream-50 pr-2 pl-7 font-medium text-pine-ink transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5"
+            class="group inline-flex h-14 items-center gap-4 rounded-full font-display font-semibold bg-cream-50 pr-2 pl-7 text-pine-ink transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5"
           >
             Reservá tu turno
             <span
@@ -213,30 +193,13 @@ const h2 =
           </a>
           <a
             href="#precios"
-            class="inline-flex h-14 items-center rounded-full px-6 text-cream-50/85 ring-1 ring-white/20 transition-colors duration-300 hover:bg-white/10 hover:text-cream-50"
+            class="inline-flex h-14 items-center rounded-full font-display font-semibold px-6 text-cream-50/85 ring-1 ring-white/20 transition-colors duration-300 hover:bg-white/10 hover:text-cream-50"
           >
             Ver precios
           </a>
         </div>
       </div>
 
-      <div
-        class="absolute right-[max(1.5rem,calc((100vw-75rem)/2))] bottom-72 z-10 hidden w-64 rounded-3xl bg-forest-950/55 p-5 ring-1 ring-white/15 backdrop-blur-xl xl:block"
-      >
-        <div class="flex items-center gap-3">
-          <span class="grid size-10 place-items-center rounded-full bg-cream-50 text-forest-800">
-            <Wallet class="size-5" />
-          </span>
-          <div>
-            <p class="text-small font-medium">Pagás en el local</p>
-            <p class="text-[0.75rem] text-sage-300">Sin seña ni tarjeta previa</p>
-          </div>
-        </div>
-        <div class="mt-4 flex items-baseline justify-between border-t border-white/10 pt-4">
-          <span class="text-[0.75rem] text-sage-300">Combo corte + barba</span>
-          <span class="font-mono text-[1.125rem]">{formatARS(S.combo.priceARS)}</span>
-        </div>
-      </div>
     </header>
 
     <main id="contenido">
@@ -299,7 +262,7 @@ const h2 =
             </span>
             <span class="text-small">
               <span class="font-medium">Martes a sábado</span>
-              <span class="font-mono text-pine-ink/60"> 10–13 · 14–20</span>
+              <span class="font-body tabular-nums text-pine-ink/60"> 10–13 · 14–20</span>
             </span>
           </div>
         </figure>
@@ -322,91 +285,39 @@ const h2 =
             </a>
           </div>
 
-          <ul class="mt-14 grid gap-4 md:grid-cols-3 md:items-center">
+          <ul class="mt-14 grid border-t border-cream-300 md:grid-cols-2 md:gap-x-12">
             {
-              plans.map(({ service, Icon, perks, featured }) => (
-                <li
-                  class:list={[
-                    "relative flex flex-col rounded-[1.75rem] p-7 transition-transform duration-500 ease-out motion-safe:hover:-translate-y-1",
-                    featured
-                      ? "bg-forest-800 text-cream-50 shadow-float md:py-11"
-                      : "bg-cream-50 ring-1 ring-cream-300/70",
-                  ]}
-                >
-                  <div class="flex items-center justify-between">
-                    <span
-                      class:list={[
-                        "grid size-12 place-items-center rounded-2xl",
-                        featured ? "bg-white/10 text-cream-50" : "bg-cream-100 text-forest-700",
-                      ]}
-                    >
-                      <Icon class="size-6" />
-                    </span>
-                    {featured && (
-                      <span class="rounded-full bg-mint/15 px-3 py-1 font-mono text-[0.75rem] text-mint">
-                        Ahorrás {formatARS(comboSaving)}
-                      </span>
-                    )}
-                  </div>
-                  <h3 class="mt-8 text-[1.25rem] tracking-[-0.02em]">{service.name}</h3>
-                  <p class="mt-2 flex items-baseline gap-2">
-                    <span class="font-mono text-[2.75rem] leading-none tracking-[-0.05em] tabular-nums">
-                      {formatARS(service.priceARS)}
-                    </span>
-                    <span class:list={["text-small", featured ? "text-sage-300" : "text-pine-ink/50"]}>
-                      · {formatDuration(service.durationMin)}
-                    </span>
-                  </p>
-                  <ul
-                    class:list={[
-                      "mt-8 grid gap-3 border-t pt-6 text-small",
-                      featured
-                        ? "border-white/10 text-cream-50/85"
-                        : "border-cream-300 text-pine-ink/70",
-                    ]}
-                  >
-                    {perks.map((perk) => (
-                      <li class="flex items-center gap-3">
-                        <span
-                          class:list={[
-                            "size-1.5 rounded-full",
-                            featured ? "bg-mint" : "bg-forest-600",
-                          ]}
-                          aria-hidden="true"
-                        />
-                        {perk}
-                      </li>
-                    ))}
-                  </ul>
+              catalog.map((service) => (
+                <li class="border-b border-cream-300">
                   <a
                     href={`/reservar?servicio=${service.id}`}
-                    class:list={[
-                      "mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-full font-medium transition-colors duration-300",
-                      featured
-                        ? "bg-cream-50 text-pine-ink hover:bg-white"
-                        : "bg-forest-800 text-cream-50 hover:bg-forest-700",
-                    ]}
-                    aria-label={`Reservar ${service.name}`}
+                    class="group flex items-center gap-5 py-6"
+                    aria-label={`Reservar ${service.name}, ${formatARS(service.priceARS)}`}
                   >
-                    Reservar
-                    <Arrow class="size-4" />
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-
-          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Otros servicios">
-            {
-              extras.map((s) => (
-                <li>
-                  <a
-                    href={`/reservar?servicio=${s.id}`}
-                    class="inline-flex h-11 items-center gap-3 rounded-full bg-cream-50 pr-2 pl-5 text-small ring-1 ring-cream-300/70 transition-shadow duration-300 hover:ring-forest-700"
-                  >
-                    {s.name}
-                    <span class="rounded-full bg-cream-100 px-3 py-1 font-mono text-[0.75rem]">
-                      {formatARS(s.priceARS)}
+                    <div class="min-w-0 flex-1">
+                      <h3 class="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[1.25rem] font-medium tracking-[-0.02em]">
+                        {service.name}
+                        {service.id === "combo" && (
+                          <span class="rounded-full bg-forest-700/10 px-2.5 py-0.5 font-body text-[0.75rem] font-medium tracking-normal text-forest-700">
+                            Ahorrás {formatARS(comboSaving)}
+                          </span>
+                        )}
+                      </h3>
+                      <p class="mt-1 text-small text-pine-ink/60">{service.description}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-body text-[1.375rem] tracking-[-0.02em] tabular-nums">
+                        {formatARS(service.priceARS)}
+                      </p>
+                      <p class="text-small text-pine-ink/50 tabular-nums">
+                        {formatDuration(service.durationMin)}
+                      </p>
+                    </div>
+                    <span
+                      class="grid size-10 shrink-0 place-items-center rounded-full text-forest-700 ring-1 ring-cream-300 transition-[background-color,color,rotate] duration-300 group-hover:-rotate-45 group-hover:bg-forest-800 group-hover:text-cream-50"
+                      aria-hidden="true"
+                    >
+                      <Arrow class="size-4" />
                     </span>
                   </a>
                 </li>
@@ -483,7 +394,7 @@ const h2 =
                   </div>
                   <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-cream-50">
                     <div>
-                      <h3 class="text-[1.5rem] tracking-[-0.03em]">{barber.name}</h3>
+                      <h3 class="font-display text-[1.5rem] font-medium tracking-[-0.03em]">{barber.name}</h3>
                       <p class="text-small text-sage-200">{barber.role}</p>
                     </div>
                     <span class="grid size-11 shrink-0 place-items-center rounded-full bg-cream-50 text-pine-ink transition-transform duration-300 group-hover:-rotate-45">
@@ -518,7 +429,7 @@ const h2 =
                   ].map(([day, hours]) => (
                     <div class="flex justify-between gap-4 border-b border-cream-300 py-3">
                       <dt class="text-pine-ink/65">{day}</dt>
-                      <dd class="font-mono tabular-nums">{hours}</dd>
+                      <dd class="font-body tabular-nums">{hours}</dd>
                     </div>
                   ))
                 }
@@ -531,7 +442,7 @@ const h2 =
                   href={BUSINESS.mapUrl}
                   target="_blank"
                   rel="noopener"
-                  class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-forest-800 px-6 font-medium text-cream-50 transition-colors duration-300 hover:bg-forest-700"
+                  class="inline-flex h-12 items-center justify-center gap-2 rounded-full font-display font-semibold bg-forest-800 px-6 text-cream-50 transition-colors duration-300 hover:bg-forest-700"
                 >
                   <Pin class="size-4" />
                   Cómo llegar
@@ -564,7 +475,7 @@ const h2 =
           </p>
           <a
             href="/reservar"
-            class="group inline-flex h-16 items-center gap-4 self-start rounded-full bg-cream-50 pr-2 pl-8 text-[1.0625rem] font-medium text-pine-ink transition-transform duration-300 motion-safe:hover:-translate-y-0.5 lg:self-auto"
+            class="group inline-flex h-16 items-center gap-4 self-start rounded-full font-display font-semibold bg-cream-50 pr-2 pl-8 text-[1.0625rem] text-pine-ink transition-transform duration-300 motion-safe:hover:-translate-y-0.5 lg:self-auto"
           >
             Reservá tu turno
             <span
@@ -576,8 +487,8 @@ const h2 =
         </div>
 
         <div class="mt-24 flex items-center gap-6">
-          <span class="flex items-start text-[1.125rem] font-medium tracking-[0.42em]">
-            FILO<span class="-ml-1 text-[0.625rem] tracking-normal">®</span>
+          <span class="flex items-start font-display text-[1.375rem] font-semibold tracking-[0.62em] sm:text-[1.625rem]">
+            FILO<span class="-ml-2 text-[0.6875rem] font-medium tracking-normal">®</span>
           </span>
           <span class="h-px flex-1 bg-white/15" aria-hidden="true"></span>
           <ul class="flex items-center gap-2">

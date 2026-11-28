@@ -18,7 +18,7 @@ export default function NextSlot({ barber }: { barber: BarberId }) {
     <span class="inline-flex items-center gap-2 rounded-full bg-cream-50/95 px-3 py-1.5 text-[0.75rem] text-pine-ink shadow-sm backdrop-blur">
       <span class="size-1.5 animate-pulse-dot rounded-full bg-mint" aria-hidden="true" />
       Próximo libre
-      <span class="font-mono tabular-nums">{label ?? "…"}</span>
+      <span class="font-body tabular-nums">{label ?? "…"}</span>
     </span>
   );
 }

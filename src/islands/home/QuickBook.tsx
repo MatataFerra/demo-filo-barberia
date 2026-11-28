@@ -1,5 +1,5 @@
 import { useMemo, useState } from "preact/hooks";
-import { Beard, Check, Combo, Razor, Scissors } from "@/components/home/icons";
+import { Beard, BeardedFace, Check, Razor, Scissors } from "@/components/home/icons";
 import { BARBERS, BARBERS_BY_ID } from "@/data/barbers";
 import { SERVICES_BY_ID } from "@/data/services";
 import { nextFreeSlot } from "@/lib/availability";
@@ -10,7 +10,7 @@ import { readBookings } from "@/lib/storage";
 
 const TILES: { id: ServiceId; Icon: typeof Scissors }[] = [
   { id: "corte", Icon: Scissors },
-  { id: "combo", Icon: Combo },
+  { id: "combo", Icon: BeardedFace },
   { id: "barba", Icon: Beard },
   { id: "afeitado", Icon: Razor },
 ];
@@ -40,16 +40,18 @@ export default function QuickBook() {
       <div>
         <div class="flex items-start justify-between gap-6">
           <div>
-            <p class="font-mono text-[0.6875rem] tracking-[0.2em] text-forest-700 uppercase">
+            <p class="font-body text-[0.75rem] font-medium tracking-[0.14em] uppercase text-forest-700">
               Reservá tu turno
             </p>
-            <h2 class="mt-3 font-display text-[1.75rem] leading-8 tracking-[-0.03em] text-pine-ink sm:text-[2.125rem] sm:leading-10">
+            <h2 class="mt-3 font-display font-normal text-[1.75rem] leading-8 tracking-[-0.03em] text-pine-ink sm:text-[2.125rem] sm:leading-10">
               ¿Qué te hacés hoy?
             </h2>
             <p class="mt-1 text-small text-pine-ink/60">Podés combinar más de uno.</p>
           </div>
           <div class="hidden shrink-0 items-center gap-3 pt-1 sm:flex lg:hidden xl:flex">
-            <span class="font-mono text-[0.75rem] text-pine-ink/60">Paso {step} de 2</span>
+            <span class="font-body tabular-nums text-[0.75rem] text-pine-ink/60">
+              Paso {step} de 2
+            </span>
             <span class="flex gap-1" aria-hidden="true">
               <span class="h-1 w-8 rounded-full bg-forest-700" />
               <span
@@ -68,6 +70,7 @@ export default function QuickBook() {
                 <button
                   type="button"
                   aria-pressed={on}
+                  style={{ "--tile": on ? "#ffffff" : "var(--color-cream-50)" }}
                   onClick={() => setSelected((cur) => toggleService(cur, id))}
                   class={`group relative flex h-full w-full flex-col items-center gap-3 rounded-2xl border px-3 pt-5 pb-4 text-center transition-[border-color,background-color,transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] ${
                     on
@@ -82,11 +85,13 @@ export default function QuickBook() {
                     <Check class="size-3.5" />
                   </span>
                   <Icon
-                    class={`size-8 transition-colors duration-300 ${on ? "text-forest-700" : "text-pine-ink/70"}`}
+                    class={`size-14 transition-colors duration-300 ${on ? "text-forest-800" : "text-pine-ink/85"}`}
                   />
                   <span>
-                    <span class="block text-small font-medium text-pine-ink">{s.name}</span>
-                    <span class="mt-0.5 block font-mono text-[0.75rem] text-pine-ink/55">
+                    <span class="block font-display text-small font-medium text-pine-ink">
+                      {s.name}
+                    </span>
+                    <span class="mt-0.5 block font-body tabular-nums text-[0.75rem] text-pine-ink/55">
                       {formatDuration(s.durationMin)} · {formatARS(s.priceARS)}
                     </span>
                   </span>
@@ -146,25 +151,25 @@ export default function QuickBook() {
         <dl class="grid flex-1 grid-cols-2 gap-4 sm:flex sm:gap-10" aria-live="polite">
           <div>
             <dt class="text-[0.75rem] text-pine-ink/55">Total</dt>
-            <dd class="font-mono text-[1.25rem] tracking-tight text-pine-ink tabular-nums">
+            <dd class="font-body tabular-nums text-[1.25rem] tracking-tight text-pine-ink tabular-nums">
               {formatARS(total)}
             </dd>
           </div>
           <div>
             <dt class="text-[0.75rem] text-pine-ink/55">Duración</dt>
-            <dd class="font-mono text-[1.25rem] tracking-tight text-pine-ink tabular-nums">
+            <dd class="font-body tabular-nums text-[1.25rem] tracking-tight text-pine-ink tabular-nums">
               {duration ? formatDuration(duration) : "—"}
             </dd>
           </div>
           <div class="col-span-2">
             <dt class="text-[0.75rem] text-pine-ink/55">Próximo turno libre</dt>
-            <dd class="flex items-center gap-2 font-mono text-[1.25rem] tracking-tight text-pine-ink">
+            <dd class="flex items-center gap-2 font-body tabular-nums text-[1.25rem] tracking-tight text-pine-ink">
               {next ? (
                 <>
                   <span class="size-2 rounded-full bg-mint" aria-hidden="true" />
                   {relativeSlotLabel(next.dateKey, next.minutes, now)}
                   {barber === ANY_BARBER && (
-                    <span class="font-sans text-small text-pine-ink/55">
+                    <span class="text-small text-pine-ink/55">
                       con {BARBERS_BY_ID[next.barberId].name.split(" ")[0]}
                     </span>
                   )}
@@ -175,27 +180,32 @@ export default function QuickBook() {
             </dd>
           </div>
         </dl>
-        <a
-          href={selected.length ? href : undefined}
-          aria-disabled={selected.length === 0}
-          class={`group inline-flex h-14 items-center justify-center gap-3 rounded-full px-8 font-medium transition-[transform,background-color] duration-300 ease-out sm:min-w-64 ${
-            selected.length
-              ? "bg-forest-800 text-cream-50 hover:bg-forest-700 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0"
-              : "pointer-events-none bg-cream-300 text-pine-ink/50"
-          }`}
-        >
-          Continuar
-          <svg
-            viewBox="0 0 24 24"
-            class="size-5 transition-transform duration-300 group-hover:translate-x-1"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            aria-hidden="true"
+        <div class="flex flex-col items-stretch gap-2 sm:items-end">
+          <a
+            href={selected.length ? href : undefined}
+            aria-disabled={selected.length === 0}
+            class={`group inline-flex h-14 items-center justify-center gap-3 rounded-full px-8 font-medium transition-[transform,background-color] duration-300 ease-out sm:min-w-64 ${
+              selected.length
+                ? "bg-forest-800 text-cream-50 hover:bg-forest-700 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0"
+                : "pointer-events-none bg-cream-300 text-pine-ink/50"
+            }`}
           >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
+            Continuar
+            <svg
+              viewBox="0 0 24 24"
+              class="size-5 transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <p class="text-center text-[0.75rem] text-pine-ink/55 sm:text-right">
+            Pagás en el local · sin seña
+          </p>
+        </div>
       </div>
     </div>
   );
