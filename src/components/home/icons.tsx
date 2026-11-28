@@ -40,7 +40,8 @@ const glyph = (props: P) => ({
 });
 
 export const Razor = (p: P) => (
-  <svg {...glyph(p)}>
+  /* viewBox cropped to the artwork so it fills the tile like the raster icons */
+  <svg {...glyph({ viewBox: "8 9.6 50 50", ...p })}>
     {/* blade: straight spine, rounded point, hollow-grind line, tang into the pivot */}
     <path
       fill-rule="evenodd"
