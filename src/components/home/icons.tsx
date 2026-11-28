@@ -25,22 +25,26 @@ const glyph = (props: P) => ({
 
 export const Scissors = (p: P) => (
   <svg {...glyph(p)}>
-    {/* blades */}
-    <path d="M36.6 36.2 20.4 7.9c-.5-.9.6-1.8 1.4-1.1L38.9 33.4c.4.7.1 1.6-.6 2.1l-1.7.7Z" />
-    <path d="M27.4 36.2 43.6 7.9c.5-.9-.6-1.8-1.4-1.1L25.1 33.4c-.4.7-.1 1.6.6 2.1l1.7.7Z" />
-    {/* shanks into the rings */}
-    <path
-      d="m36 35 3.6 7.2M28 35l-3.6 7.2"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="3"
-      stroke-linecap="round"
-    />
-    {/* finger rings */}
-    <circle cx="22.5" cy="48.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3" />
-    <circle cx="41.5" cy="48.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3" />
+    {[false, true].map((mirror) => (
+      <g key={String(mirror)} transform={mirror ? "matrix(-1 0 0 1 64 0)" : undefined}>
+        {/* straight blade tapering to a fine point */}
+        <path d="M19.6 4.3 33.8 28.9l-3.9 2.1L18.8 5c-.2-.6.5-1 .8-.7Z" />
+        {/* shank into the finger ring */}
+        <path
+          d="m31.6 30.4 6.4 13.4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <circle cx="40.6" cy="50.2" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6" />
+      </g>
+    ))}
     {/* pivot screw */}
-    <circle cx="32" cy="26.6" r="2.2" />
+    <path
+      fill-rule="evenodd"
+      d="M32 27.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2Zm0 1.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
+    />
   </svg>
 );
 
@@ -67,35 +71,38 @@ export const BeardedFace = (p: P) => (
 
 export const Beard = (p: P) => (
   <svg {...glyph(p)}>
-    {/* beard with curled sideburns; the mouth is a hole */}
+    {/* beard: sideburns flaring out at the top, open mouth */}
     <path
       fill-rule="evenodd"
-      d="M11.6 5.4c-.7-.3-1.4.3-1.3 1 .3 2.6 1.3 5.2 2.4 7.6-2.6 4.6-3.4 10.6-2 16.6C13.2 42 21.4 59 32 59s18.8-17 21.3-28.4c1.4-6-.6-12-2-16.6 1.1-2.4 2.1-5 2.4-7.6.1-.7-.6-1.3-1.3-1-2.4 1-4.6 3.8-5.4 7.4-.4 1.8-.2 3.8.5 5.4l.6 5.6c-2.6-3-6.6-4.8-10.7-4.8-2.4 0-4.2.8-5.4 1.8-1.2-1-3-1.8-5.4-1.8-4.1 0-8.1 1.8-10.7 4.8l.6-5.6c.7-1.6.9-3.6.5-5.4-.8-3.6-3-6.4-5.4-7.4Zm14.8 34.4c1.4 1.4 3.4 2.2 5.6 2.2s4.2-.8 5.6-2.2c-.8 2.8-3 4.6-5.6 4.6s-4.8-1.8-5.6-4.6Z"
+      d="M10.4 6.6c-1.2 3.9-1.8 8.6-1.4 13.4C9.8 36 19.6 56.6 32 60c12.4-3.4 22.2-24 23-40 .4-4.8-.2-9.5-1.4-13.4-1 3-3 5.4-4 9-1.2 4.4-2 8.8-4.6 12.8-3.4 3.6-8 5.2-13 5.2s-9.6-1.6-13-5.2c-2.6-4-3.4-8.4-4.6-12.8-1-3.6-3-6-4-9Zm15.8 31c3.6 1.2 8 1.2 11.6 0-1.2 3.6-3.2 5.2-5.8 5.2s-4.6-1.6-5.8-5.2Z"
     />
-    {/* moustache, outlined in the tile colour so it reads against the beard */}
+    {/* handlebar moustache, outlined in the tile colour so it separates from the beard */}
     <path
+      transform="matrix(.84 0 0 1 5.12 .4)"
       stroke="var(--tile, #f7f4ee)"
-      stroke-width="1.8"
+      stroke-width="2.2"
       paint-order="stroke"
-      d="M32 31.8c2.6-2.4 6.4-3 9.8-1.4 1.8.8 3 2.4 3.6 4.2-2.6-1-5.8-.8-8.8.2-1.8.6-3.4.6-4.6 0-1.2.6-2.8.6-4.6 0-3-1-6.2-1.2-8.8-.2.6-1.8 1.8-3.4 3.6-4.2 3.4-1.6 7.2-1 9.8 1.4Z"
+      d="M32 28.2c2.6-2 6.6-2.2 9.6-.4 1.8 1.1 3 2.6 3.6 4.4-2.8-1.2-6-1-8.8-.2-1.8.5-3.2.4-4.4-.2-1.2.6-2.6.7-4.4.2-2.8-.8-6-1-8.8.2.6-1.8 1.8-3.3 3.6-4.4 3-1.8 7-1.6 9.6.4Z"
     />
   </svg>
 );
 
 export const Razor = (p: P) => (
   <svg {...glyph(p)}>
-    {/* open straight razor: blade, tang, pivot and handle scale */}
-    <path d="M8.6 27.2 33.4 13c3.6-2 7.8-1.4 10.4 1.4l1.6 1.8c.6.6.4 1.6-.4 2l-27.8 16c-2.6 1.4-5.8.8-7.6-1.6l-1.6-2.2c-.6-.8-.4-1.8.6-2.2Z" />
+    {/* blade: straight spine, rounded point, hollow-grind line, tang into the pivot */}
     <path
-      d="m45.4 19.2 2.8 3.2"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="3"
-      stroke-linecap="round"
+      fill-rule="evenodd"
+      d="M15.8 16h22.8l5.4 2.4v4.2l-5.4 1.8H17.2c-4.6 0-7.6-1.8-7.6-4.2s2.6-4.2 6.2-4.2Zm.6 2.4h20.4v.9H16.4Z"
     />
-    <circle cx="49.6" cy="24.4" r="3.4" />
-    <path d="M47.6 27.4 25.4 52.6c-1.4 1.6-3.8 1.8-5.4.4-1.6-1.4-1.6-3.8-.2-5.4l23.6-24.2 4.2 4Z" />
-    <circle cx="49.6" cy="24.4" r="1.2" fill="var(--tile, #f7f4ee)" />
+    {/* pivot pin */}
+    <path
+      fill-rule="evenodd"
+      d="M46.6 16.4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2.7a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"
+    />
+    {/* tang tail */}
+    <path d="M49.6 17.4c2.8-2 5.8-1.6 6.8 1-2-.6-4.2-.4-5.8.8Z" />
+    {/* handle scale, open below the blade */}
+    <path d="M44.4 23.4 49 26.6 25.8 52.6c-1.8 2-5 2.2-6.9.4-1.8-1.8-1.9-4.6-.1-6.4Z" />
   </svg>
 );
 export const Clock = (p: P) => (
