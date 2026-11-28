@@ -3,9 +3,15 @@
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const favicon = await readFile("public/favicon.svg");
-await sharp(favicon, { density: 600 }).resize(180, 180).png().toFile("public/apple-touch-icon.png");
-await sharp(favicon, { density: 1200 }).resize(512, 512).png().toFile("public/icon-512.png");
+// Touch / PWA icons: same mark on a full-bleed square (the OS applies its own corner mask).
+const favicon = (await readFile("public/favicon.svg", "utf8")).replace(' rx="7.5"', "");
+const icon = Buffer.from(favicon);
+await sharp(icon, { density: 600 }).resize(180, 180).png().toFile("public/apple-touch-icon.png");
+await sharp(icon, { density: 1200 }).resize(512, 512).png().toFile("public/icon-512.png");
+if (!process.argv.includes("--og")) {
+  console.log("icons generated (pass --og to also rebuild og.jpg)");
+  process.exit(0);
+}
 
 const band = Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
