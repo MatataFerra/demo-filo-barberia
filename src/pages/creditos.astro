@@ -1,6 +1,9 @@
 ---
+import { Arrow } from "@/components/home/icons";
+import PageHero from "@/components/site/PageHero.astro";
 import { PHOTO_CREDITS } from "@/data/credits";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { card } from "@/styles/ui";
 ---
 
 <BaseLayout
@@ -9,22 +12,35 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
   noindex
   showClose={false}
 >
-  <section class="py-16 md:py-24">
-    <div class="wrap max-w-3xl">
-      <h1 class="text-[2rem] leading-[2.3125rem] tracking-tight md:text-h1">Créditos de fotografías</h1>
-      <p class="mt-4 text-muted">Fotografías vía Unsplash, bajo la licencia de Unsplash.</p>
-      <ul class="mt-10 border-t border-line">
-        {
-          PHOTO_CREDITS.map((credit) => (
-            <li class="flex justify-between gap-6 border-b border-line py-3">
-              <span class="text-muted">{credit.file}</span>
-              <a href={credit.url} class="link-draw font-medium" rel="noopener" target="_blank">
-                {credit.author}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <PageHero
+    slot="hero"
+    crumb="Créditos"
+    title="Fotografías."
+    accent="Vía Unsplash."
+    lead="Todas las fotos del sitio se usan bajo la licencia de Unsplash. Gracias a sus autores."
+    overlap
+  />
+
+  <section class="wrap relative z-20 -mt-32" aria-label="Créditos">
+    <ul class:list={[card, "grid sm:grid-cols-2 sm:gap-x-10"]}>
+      {
+        PHOTO_CREDITS.map((credit) => (
+          <li class="border-b border-cream-300">
+            <a
+              href={credit.url}
+              rel="noopener"
+              target="_blank"
+              class="group flex items-center justify-between gap-6 py-4"
+            >
+              <span class="min-w-0">
+                <span class="block font-display font-medium tracking-[-0.01em]">{credit.author}</span>
+                <span class="block truncate text-small text-pine-ink/55">{credit.file}</span>
+              </span>
+              <Arrow class="size-4 shrink-0 text-forest-700 transition-transform duration-300 group-hover:-rotate-45" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>

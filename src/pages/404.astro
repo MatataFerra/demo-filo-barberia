@@ -1,25 +1,35 @@
 ---
-import Button from "@/components/Button.astro";
+import { Arrow } from "@/components/home/icons";
+import PageHero from "@/components/site/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<BaseLayout
-  title="Página no encontrada"
-  description="La página que buscás no existe."
-  noindex
-  showClose={false}
->
-  <section class="py-24 md:py-40">
-    <div class="wrap">
-      <p class="text-label font-medium text-muted">Error 404</p>
-      <h1 class="mt-3 text-[2rem] leading-[2.3125rem] tracking-tight md:text-h1">Página no encontrada</h1>
-      <p class="mt-4 max-w-xl text-lead text-muted">
-        La dirección no existe o cambió. Podés volver al inicio o ver los servicios y precios.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Button href="/" size="lg">Volver al inicio</Button>
-        <Button href="/servicios" variant="secondary" size="lg">Ver servicios</Button>
-      </div>
+<BaseLayout title="Página no encontrada" description="La página que buscás no existe." noindex>
+  <PageHero
+    slot="hero"
+    crumb="Error 404"
+    title="Esta página"
+    accent="no existe."
+    lead="La dirección cambió o nunca existió. Volvé al inicio o mirá los servicios y precios."
+  >
+    <div class="mt-12 flex flex-wrap items-center gap-3">
+      <a
+        href="/"
+        class="group inline-flex h-14 items-center gap-4 rounded-full bg-cream-50 pr-2 pl-7 font-display font-semibold text-pine-ink transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5"
+      >
+        Volver al inicio
+        <span
+          class="grid size-10 place-items-center rounded-full bg-forest-800 text-cream-50 transition-transform duration-300 group-hover:-rotate-45"
+        >
+          <Arrow class="size-4" />
+        </span>
+      </a>
+      <a
+        href="/servicios"
+        class="inline-flex h-14 items-center rounded-full px-6 font-display font-semibold text-cream-50/85 ring-1 ring-white/20 transition-colors duration-300 hover:bg-white/10 hover:text-cream-50"
+      >
+        Ver precios
+      </a>
     </div>
-  </section>
+  </PageHero>
 </BaseLayout>

@@ -1,4 +1,5 @@
 import type { ComponentChildren } from "preact";
+import { Check as CheckIcon } from "@/components/home/icons";
 import { BARBERS } from "@/data/barbers";
 import { SERVICES } from "@/data/services";
 import type { BookableDay, Slot } from "@/lib/availability";
@@ -11,27 +12,25 @@ import {
 } from "@/lib/dates";
 import { formatARS, formatDuration } from "@/lib/pricing";
 import { ANY_BARBER, type BarberChoice, type CustomerInput, type ServiceId } from "@/lib/schemas";
+import { choice, eyebrow, input } from "@/styles/ui";
 import type { FieldErrors } from "./state";
 
-const choice =
-  "group relative flex w-full cursor-pointer items-start justify-between gap-4 border p-4 text-left transition-[border-color,background-color,transform] duration-200 motion-safe:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0";
-const chosen = "border-ink bg-surface";
-const idle = "border-line bg-bg hover:border-ink";
-
-function Check({ on }: { on: boolean }) {
+function Tick({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden="true"
-      class={`mt-0.5 grid size-5 shrink-0 place-items-center border ${on ? "border-accent bg-accent text-accent-ink" : "border-muted"}`}
+      class={`grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-200 ${
+        on ? "border-forest-700 bg-forest-700 text-cream-50" : "border-pine-ink/25"
+      }`}
     >
-      {on && (
-        <svg viewBox="0 0 12 12" class="size-3" fill="none" aria-hidden="true">
-          <path d="M2 6.5 5 9l5-6" stroke="currentColor" stroke-width="1.75" />
-        </svg>
-      )}
+      <CheckIcon
+        class={`size-3.5 transition-[opacity,scale] duration-200 ${on ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
+      />
     </span>
   );
 }
+
+const legend = `${eyebrow} text-forest-700`;
 
 /* ---------------------------------------------------------------- step 1 */
 
@@ -52,19 +51,23 @@ export function ServicesStep({
               type="button"
               aria-pressed={on}
               onClick={() => onToggle(service.id)}
-              class={`${choice} h-full ${on ? chosen : idle}`}
+              class={`${choice(on)} h-full`}
             >
-              <span class="flex gap-3">
-                <Check on={on} />
-                <span>
-                  <span class="block font-medium">{service.name}</span>
-                  <span class="block text-small text-muted">{service.description}</span>
-                  <span class="mt-1 block text-small text-muted">
-                    {formatDuration(service.durationMin)}
-                  </span>
+              <Tick on={on} />
+              <span class="min-w-0 flex-1">
+                <span class="block font-display font-medium tracking-[-0.01em] text-pine-ink">
+                  {service.name}
+                </span>
+                <span class="mt-0.5 block text-small text-pine-ink/60">{service.description}</span>
+              </span>
+              <span class="text-right">
+                <span class="block font-body text-[1.0625rem] tabular-nums">
+                  {formatARS(service.priceARS)}
+                </span>
+                <span class="block text-[0.75rem] text-pine-ink/50 tabular-nums">
+                  {formatDuration(service.durationMin)}
                 </span>
               </span>
-              <span class="font-medium tabular-nums">{formatARS(service.priceARS)}</span>
             </button>
           </li>
         );
@@ -81,6 +84,21 @@ export interface PhotoSrc {
   height: number;
 }
 
+function Avatar({ photo, class: cls = "" }: { photo?: PhotoSrc; class?: string }) {
+  return photo ? (
+    <img
+      src={photo.src}
+      width={photo.width}
+      height={photo.height}
+      alt=""
+      loading="lazy"
+      class={`rounded-full object-cover ${cls}`}
+    />
+  ) : (
+    <span aria-hidden="true" class={`rounded-full bg-cream-200 ${cls}`} />
+  );
+}
+
 export function BarberStep({
   value,
   photos,
@@ -94,7 +112,7 @@ export function BarberStep({
     {
       id: ANY_BARBER,
       name: "Sin preferencia",
-      role: "Te asignamos el primer barbero libre en el horario que elijas.",
+      role: "Te toca el primero libre en el horario que elijas.",
     },
     ...BARBERS,
   ];
@@ -102,36 +120,34 @@ export function BarberStep({
     <div class="grid gap-3 sm:grid-cols-2">
       {options.map((option) => {
         const on = value === option.id;
-        const photo = photos[option.id];
         return (
           <button
             key={option.id}
             type="button"
             aria-pressed={on}
             onClick={() => onChoose(option.id)}
-            class={`${choice} items-center justify-start ${on ? chosen : idle}`}
+            class={`${choice(on)} items-center`}
           >
-            {photo ? (
-              <img
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt=""
-                loading="lazy"
-                class="size-16 shrink-0 object-cover"
-              />
-            ) : (
-              <span
-                aria-hidden="true"
-                class="grid size-16 shrink-0 place-items-center bg-surface text-h2 text-muted"
-              >
-                ·
+            {option.id === ANY_BARBER ? (
+              <span class="flex shrink-0 -space-x-4 sm:-space-x-5" aria-hidden="true">
+                {BARBERS.map((b) => (
+                  <Avatar
+                    key={b.id}
+                    photo={photos[b.id]}
+                    class="size-9 ring-2 ring-cream-50 sm:size-12"
+                  />
+                ))}
               </span>
+            ) : (
+              <Avatar photo={photos[option.id]} class="size-14 shrink-0" />
             )}
-            <span>
-              <span class="block font-medium">{option.name}</span>
-              <span class="block text-small text-muted">{option.role}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-display font-medium tracking-[-0.01em] text-pine-ink">
+                {option.name}
+              </span>
+              <span class="mt-0.5 block text-small text-pine-ink/60">{option.role}</span>
             </span>
+            <Tick on={on} />
           </button>
         );
       })}
@@ -167,8 +183,8 @@ export function DateTimeStep({
   return (
     <div class="grid gap-10">
       <fieldset>
-        <legend class="text-label font-medium">Día</legend>
-        <ul class="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-8">
+        <legend class={legend}>Día</legend>
+        <ul class="mt-4 grid grid-cols-5 gap-2">
           {days.map((day) => {
             const date = fromDateKey(day.dateKey);
             const disabled = !day.open || fullDays.has(day.dateKey);
@@ -182,13 +198,19 @@ export function DateTimeStep({
                   aria-pressed={on}
                   aria-label={`${formatLongDate(date)}${reason ? `, ${reason}` : ""}`}
                   onClick={() => onDate(day.dateKey)}
-                  class={`flex w-full flex-col items-center border py-2 transition-[border-color,background-color] duration-200 disabled:cursor-not-allowed disabled:border-transparent disabled:text-muted/60 ${
-                    on ? "border-accent bg-accent text-accent-ink" : "border-line hover:border-ink"
+                  class={`flex w-full flex-col items-center rounded-2xl border py-3 transition-[border-color,background-color,color,transform] duration-200 motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:border-dashed disabled:border-cream-300 disabled:bg-transparent disabled:text-pine-ink/30 ${
+                    on
+                      ? "border-forest-800 bg-forest-800 text-cream-50"
+                      : "border-cream-300 bg-white text-pine-ink hover:border-forest-600/60"
                   }`}
                 >
-                  <span class="text-label capitalize">{formatWeekdayShort(date)}</span>
-                  <span class="text-name font-medium tabular-nums">{date.getDate()}</span>
-                  <span class="text-label">{reason ?? formatMonthShort(date)}</span>
+                  <span class="text-[0.75rem] font-medium uppercase tracking-[0.08em] opacity-70">
+                    {formatWeekdayShort(date)}
+                  </span>
+                  <span class="mt-0.5 font-display text-[1.5rem] leading-8 font-medium tabular-nums">
+                    {date.getDate()}
+                  </span>
+                  <span class="text-[0.75rem] opacity-60">{reason ?? formatMonthShort(date)}</span>
                 </button>
               </li>
             );
@@ -197,17 +219,19 @@ export function DateTimeStep({
       </fieldset>
 
       {slotError && (
-        <p role="alert" class="border-l-2 border-accent pl-3 text-accent">
+        <p role="alert" class="rounded-xl bg-danger/8 px-4 py-3 text-small font-medium text-danger">
           {slotError}
         </p>
       )}
 
       {dateKey && (
         <fieldset>
-          <legend class="text-label font-medium">
-            Horario · {formatLongDate(fromDateKey(dateKey))}
-          </legend>
-          <p class="mt-1 text-small text-muted" aria-live="polite">
+          <legend class={legend}>Horario · {formatLongDate(fromDateKey(dateKey))}</legend>
+          <p class="mt-2 flex items-center gap-2 text-small text-pine-ink/60" aria-live="polite">
+            <span
+              class={`size-2 rounded-full ${freeCount ? "bg-mint" : "bg-closed"}`}
+              aria-hidden="true"
+            />
             {freeCount === 0
               ? "No quedan horarios para este día."
               : `${freeCount} ${freeCount === 1 ? "horario libre" : "horarios libres"}`}
@@ -218,9 +242,9 @@ export function DateTimeStep({
           ].map(
             (group) =>
               group.list.length > 0 && (
-                <div key={group.label} class="mt-5">
-                  <p class="text-small text-muted">{group.label}</p>
-                  <ul class="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6">
+                <div key={group.label} class="mt-6">
+                  <p class="text-small font-medium text-pine-ink/70">{group.label}</p>
+                  <ul class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
                     {group.list.map((slot) => {
                       const on = minutes === slot.minutes;
                       return (
@@ -231,10 +255,10 @@ export function DateTimeStep({
                             aria-pressed={on}
                             aria-label={`${formatTime(slot.minutes)}${slot.available ? "" : ", ocupado"}`}
                             onClick={() => onSlot(slot)}
-                            class={`h-11 w-full border font-medium tabular-nums transition-[border-color,background-color] duration-200 disabled:cursor-not-allowed disabled:border-transparent disabled:text-muted/50 disabled:line-through ${
+                            class={`h-11 w-full rounded-full border font-body tabular-nums transition-[border-color,background-color,color,transform] duration-200 motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-cream-100 disabled:text-pine-ink/30 disabled:line-through ${
                               on
-                                ? "border-accent bg-accent text-accent-ink"
-                                : "border-line hover:border-ink"
+                                ? "border-forest-800 bg-forest-800 font-medium text-cream-50"
+                                : "border-cream-300 bg-white text-pine-ink hover:border-forest-600/60"
                             }`}
                           >
                             {formatTime(slot.minutes)}
@@ -269,22 +293,19 @@ function Field({
 }) {
   return (
     <div>
-      <label for={id} class="block font-medium">
+      <label for={id} class="block text-small font-medium text-pine-ink">
         {label}
-        {hint && <span class="font-normal text-muted"> · {hint}</span>}
+        {hint && <span class="font-normal text-pine-ink/50"> · {hint}</span>}
       </label>
       <div class="mt-2">{children}</div>
       {error && (
-        <p id={`${id}-error`} class="mt-2 text-small text-accent">
+        <p id={`${id}-error`} class="mt-2 text-small font-medium text-danger">
           {error}
         </p>
       )}
     </div>
   );
 }
-
-const input =
-  "block h-12 w-full border bg-bg px-4 text-body outline-none transition-colors placeholder:text-muted/70 focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function CustomerStep({
   value,
@@ -304,14 +325,14 @@ export function CustomerStep({
     "aria-invalid": errors[field] ? true : undefined,
     "aria-describedby": errors[field] ? `cliente-${field}-error` : undefined,
     onInput: (e: Event) => onEdit(field, (e.currentTarget as HTMLInputElement).value),
-    class: `${input} ${errors[field] ? "border-accent" : "border-line"}`,
+    class: `${input} ${errors[field] ? "border-danger" : "border-cream-300"}`,
   });
 
   return (
     <form
       id="customer-form"
       noValidate
-      class="grid max-w-xl gap-6"
+      class="grid gap-6 sm:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit();
@@ -329,17 +350,21 @@ export function CustomerStep({
           placeholder="2252 123456"
         />
       </Field>
-      <Field id="cliente-email" label="Email" hint="opcional" error={errors.email}>
-        <input {...props("email")} type="email" inputMode="email" autocomplete="email" />
-      </Field>
-      <Field id="cliente-note" label="Nota para el barbero" hint="opcional" error={errors.note}>
-        <textarea
-          {...props("note")}
-          rows={3}
-          maxLength={200}
-          class={`${props("note").class} h-auto py-3`}
-        />
-      </Field>
+      <div class="sm:col-span-2">
+        <Field id="cliente-email" label="Email" hint="opcional" error={errors.email}>
+          <input {...props("email")} type="email" inputMode="email" autocomplete="email" />
+        </Field>
+      </div>
+      <div class="sm:col-span-2">
+        <Field id="cliente-note" label="Nota para el barbero" hint="opcional" error={errors.note}>
+          <textarea
+            {...props("note")}
+            rows={3}
+            maxLength={200}
+            class={`${props("note").class} h-auto py-3`}
+          />
+        </Field>
+      </div>
     </form>
   );
 }

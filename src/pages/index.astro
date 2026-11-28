@@ -1,7 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import { Arrow, Clock, Mail, Pin, Wallet } from "@/components/home/icons";
-import StatusPill from "@/components/home/StatusPill.astro";
+import { Arrow, Clock, Pin, Wallet } from "@/components/home/icons";
+import PriceRow from "@/components/site/PriceRow.astro";
+import SiteFooter from "@/components/site/SiteFooter.astro";
+import SiteNav from "@/components/site/SiteNav.astro";
 import { BARBERS_BY_ID } from "@/data/barbers";
 import { BUSINESS } from "@/data/business";
 import { SERVICES_BY_ID } from "@/data/services";
@@ -9,8 +11,9 @@ import NextSlot from "@/islands/home/NextSlot";
 import QuickBook from "@/islands/home/QuickBook";
 import WeekChart from "@/islands/home/WeekChart";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatARS, formatDuration } from "@/lib/pricing";
+import { formatARS } from "@/lib/pricing";
 import { barberShopJsonLd } from "@/lib/seo";
+import { eyebrow, h2 } from "@/styles/ui";
 import bruno from "@/assets/photos/barbero-bruno.jpg";
 import joaquin from "@/assets/photos/barbero-joaquin.jpg";
 import tomas from "@/assets/photos/barbero-tomas-2.jpg";
@@ -19,7 +22,6 @@ import tools from "@/assets/photos/herramientas.jpg";
 import chair from "@/assets/photos/visit-silla.jpg";
 
 const S = SERVICES_BY_ID;
-const comboSaving = S.corte.priceARS + S.barba.priceARS - S.combo.priceARS;
 
 const catalog = [S.corte, S.combo, S["corte-lavado"], S.barba, S.afeitado, S.infantil, S.cejas];
 
@@ -29,23 +31,12 @@ const team = [
   { barber: BARBERS_BY_ID.bruno, photo: bruno, position: "object-[35%_50%]" },
 ];
 
-const nav = [
-  { href: "#precios", label: "Precios" },
-  { href: "#agenda", label: "Agenda" },
-  { href: "#equipo", label: "Equipo" },
-  { href: "#visita", label: "Visitanos" },
-];
-
-const eyebrow = "font-body text-[0.75rem] font-medium tracking-[0.14em] uppercase";
-const h2 =
-  "font-display text-[2.25rem] leading-[1.02] font-normal tracking-[-0.045em] text-balance sm:text-[3.25rem] lg:text-[4rem]";
 ---
 
 <BaseLayout
   title="Filo Barbería · Barbería en San Clemente del Tuyú"
   description={BUSINESS.description}
   path="/"
-  current="inicio"
   bare
   themeColor="#0d2418"
   jsonLd={[barberShopJsonLd(Astro.site)]}
@@ -60,7 +51,7 @@ const h2 =
 
     <!-- ============================================================ HERO -->
     <header
-      class="relative isolate overflow-hidden rounded-b-[2rem] bg-forest-900 text-cream-50 sm:rounded-b-[3rem]"
+      class="on-dark relative isolate overflow-hidden rounded-b-[2rem] bg-forest-900 text-cream-50 sm:rounded-b-[3rem]"
     >
       <div
         class="absolute inset-y-0 right-0 -z-10 w-full mask-b-from-35% sm:w-[68%] sm:mask-b-from-100% sm:mask-l-from-40% sm:mask-l-to-100% lg:w-[58%]"
@@ -84,83 +75,7 @@ const h2 =
       >
       </div>
 
-      <div class="wrap relative z-20 flex h-20 items-center justify-between gap-6 sm:h-24">
-        <a
-          href="/"
-          class="flex items-start font-display text-[1.375rem] font-semibold tracking-[0.62em] sm:text-[1.625rem]"
-          aria-label="Filo Barbería, inicio"
-        >
-          FILO<span class="-ml-2 text-[0.6875rem] font-medium tracking-normal">®</span>
-        </a>
-        <nav aria-label="Principal" class="hidden lg:block">
-          <ul
-            class="flex items-center gap-1 rounded-full bg-forest-950/35 p-1 text-small ring-1 ring-white/10 backdrop-blur"
-          >
-            {
-              nav.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="block rounded-full px-4 py-2 font-medium text-cream-50/80 transition-colors duration-300 hover:bg-white/10 hover:text-cream-50"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-        <div class="flex items-center gap-3">
-          <StatusPill />
-          <a
-            href="/mis-turnos"
-            class="hidden h-10 items-center rounded-full px-4 text-small font-medium text-cream-50/80 transition-colors hover:text-cream-50 md:inline-flex"
-          >
-            Mis turnos
-          </a>
-          <details class="group lg:hidden">
-            <summary
-              class="grid size-10 cursor-pointer list-none place-items-center rounded-full ring-1 ring-white/20 [&::-webkit-details-marker]:hidden"
-              aria-label="Abrir menú"
-            >
-              <span class="relative block h-3 w-4" aria-hidden="true">
-                <span
-                  class="absolute inset-x-0 top-0 h-px bg-current transition-transform duration-300 group-open:translate-y-1.5 group-open:rotate-45"
-                ></span>
-                <span
-                  class="absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-300 group-open:-translate-y-1.5 group-open:-rotate-45"
-                ></span>
-              </span>
-            </summary>
-            <nav
-              aria-label="Principal móvil"
-              class="fixed inset-x-3 top-22 z-50 rounded-[1.75rem] bg-forest-950/95 p-3 ring-1 ring-white/10 backdrop-blur-xl"
-            >
-              <ul>
-                {
-                  [...nav, { href: "/mis-turnos", label: "Mis turnos" }].map((item) => (
-                    <li>
-                      <a
-                        href={item.href}
-                        class="flex h-14 items-center justify-between rounded-2xl px-4 font-display text-[1.375rem] font-medium tracking-[-0.02em] hover:bg-white/5"
-                      >
-                        {item.label}
-                        <Arrow class="size-5 text-sage-300" />
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-              <a
-                href="/reservar"
-                class="mt-2 flex h-14 items-center justify-center rounded-full font-display font-semibold bg-cream-50 text-pine-ink"
-              >
-                Reservá tu turno
-              </a>
-            </nav>
-          </details>
-        </div>
-      </div>
+      <SiteNav home current="inicio" />
 
       <div class="wrap relative z-10 pt-[clamp(3rem,10vh,7rem)] pb-64">
         <h1>
@@ -286,43 +201,7 @@ const h2 =
           </div>
 
           <ul class="mt-14 grid border-t border-cream-300 md:grid-cols-2 md:gap-x-12">
-            {
-              catalog.map((service) => (
-                <li class="border-b border-cream-300">
-                  <a
-                    href={`/reservar?servicio=${service.id}`}
-                    class="group flex items-center gap-5 py-6"
-                    aria-label={`Reservar ${service.name}, ${formatARS(service.priceARS)}`}
-                  >
-                    <div class="min-w-0 flex-1">
-                      <h3 class="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[1.25rem] font-medium tracking-[-0.02em]">
-                        {service.name}
-                        {service.id === "combo" && (
-                          <span class="rounded-full bg-forest-700/10 px-2.5 py-0.5 font-body text-[0.75rem] font-medium tracking-normal text-forest-700">
-                            Ahorrás {formatARS(comboSaving)}
-                          </span>
-                        )}
-                      </h3>
-                      <p class="mt-1 text-small text-pine-ink/60">{service.description}</p>
-                    </div>
-                    <div class="text-right">
-                      <p class="font-body text-[1.375rem] tracking-[-0.02em] tabular-nums">
-                        {formatARS(service.priceARS)}
-                      </p>
-                      <p class="text-small text-pine-ink/50 tabular-nums">
-                        {formatDuration(service.durationMin)}
-                      </p>
-                    </div>
-                    <span
-                      class="grid size-10 shrink-0 place-items-center rounded-full text-forest-700 ring-1 ring-cream-300 transition-[background-color,color,rotate] duration-300 group-hover:-rotate-45 group-hover:bg-forest-800 group-hover:text-cream-50"
-                      aria-hidden="true"
-                    >
-                      <Arrow class="size-4" />
-                    </span>
-                  </a>
-                </li>
-              ))
-            }
+            {catalog.map((service) => <PriceRow service={service} />)}
           </ul>
         </div>
       </section>
@@ -330,7 +209,7 @@ const h2 =
       <!-- ============================================================ LIVE AGENDA -->
       <section id="agenda" class="scroll-mt-6 px-3 sm:px-4" aria-labelledby="agenda-title">
         <div
-          class="relative isolate overflow-hidden rounded-[2rem] bg-forest-900 py-20 text-cream-50 sm:rounded-[3rem] sm:py-28"
+          class="on-dark relative isolate overflow-hidden rounded-[2rem] bg-forest-900 py-20 text-cream-50 sm:rounded-[3rem] sm:py-28"
         >
           <div
             class="pointer-events-none absolute -right-64 -bottom-80 -z-10 size-[60rem] bg-radial from-forest-600/35 to-transparent to-65%"
@@ -463,72 +342,6 @@ const h2 =
       </section>
     </main>
 
-    <!-- ============================================================ FOOTER -->
-    <footer class="rounded-t-[2rem] bg-forest-950 text-cream-50 sm:rounded-t-[3rem]">
-      <div class="wrap py-20 sm:py-28">
-        <div class="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-          <p
-            class="font-display text-[2.5rem] leading-none tracking-[-0.05em] text-balance sm:text-[4.5rem]"
-          >
-            Tu próximo corte
-            <span class="block text-sage-300">empieza acá.</span>
-          </p>
-          <a
-            href="/reservar"
-            class="group inline-flex h-16 items-center gap-4 self-start rounded-full font-display font-semibold bg-cream-50 pr-2 pl-8 text-[1.0625rem] text-pine-ink transition-transform duration-300 motion-safe:hover:-translate-y-0.5 lg:self-auto"
-          >
-            Reservá tu turno
-            <span
-              class="grid size-12 place-items-center rounded-full bg-forest-800 text-cream-50 transition-transform duration-300 group-hover:-rotate-45"
-            >
-              <Arrow class="size-5" />
-            </span>
-          </a>
-        </div>
-
-        <div class="mt-24 flex items-center gap-6">
-          <span class="flex items-start font-display text-[1.375rem] font-semibold tracking-[0.62em] sm:text-[1.625rem]">
-            FILO<span class="-ml-2 text-[0.6875rem] font-medium tracking-normal">®</span>
-          </span>
-          <span class="h-px flex-1 bg-white/15" aria-hidden="true"></span>
-          <ul class="flex items-center gap-2">
-            <li>
-              <a
-                href={BUSINESS.mapUrl}
-                target="_blank"
-                rel="noopener"
-                aria-label="Ver en el mapa"
-                class="grid size-11 place-items-center rounded-full ring-1 ring-white/15 transition-colors hover:bg-white/10"
-              >
-                <Pin class="size-5" />
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${BUSINESS.email}`}
-                aria-label="Escribinos por email"
-                class="grid size-11 place-items-center rounded-full ring-1 ring-white/15 transition-colors hover:bg-white/10"
-              >
-                <Mail class="size-5" />
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div
-          class="mt-8 flex flex-col gap-4 text-small text-sage-300 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <nav aria-label="Pie de página">
-            <ul class="flex flex-wrap gap-x-6 gap-y-2">
-              <li><a class="link-draw hover:text-cream-50" href="/servicios">Servicios</a></li>
-              <li><a class="link-draw hover:text-cream-50" href="/reservar">Reservar</a></li>
-              <li><a class="link-draw hover:text-cream-50" href="/mis-turnos">Mis turnos</a></li>
-              <li><a class="link-draw hover:text-cream-50" href="/creditos">Créditos</a></li>
-            </ul>
-          </nav>
-          <p>© {new Date().getFullYear()} {BUSINESS.name} · Fotografías vía Unsplash</p>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>
 </BaseLayout>

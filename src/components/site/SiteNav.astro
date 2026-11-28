@@ -1,0 +1,116 @@
+---
+/** Top bar on the dark hero: wordmark, pill nav, open status, "Mis turnos" and mobile menu. */
+import { Arrow } from "@/components/home/icons";
+import StatusPill from "@/components/home/StatusPill.astro";
+
+export type NavId = "inicio" | "servicios" | "reservar" | "mis-turnos";
+interface Props {
+  /** On the home the links scroll within the page. */
+  home?: boolean;
+  current?: NavId;
+  /** Show the "Reservar" pill (hidden on the home and on /reservar). */
+  cta?: boolean;
+}
+const { home = false, current, cta = !home && current !== "reservar" } = Astro.props;
+
+const nav = [
+  { href: home ? "#precios" : "/servicios", label: "Precios", id: "servicios" },
+  { href: home ? "#agenda" : "/#agenda", label: "Agenda" },
+  { href: home ? "#equipo" : "/#equipo", label: "Equipo" },
+  { href: home ? "#visita" : "/#visita", label: "Visitanos" },
+];
+---
+
+<div class="wrap relative z-30 flex h-20 items-center justify-between gap-6 sm:h-24">
+  <a
+    href="/"
+    class="flex items-start font-display text-[1.375rem] font-semibold tracking-[0.62em] sm:text-[1.625rem]"
+    aria-label="Filo Barbería, inicio"
+  >
+    FILO<span class="-ml-2 text-[0.6875rem] font-medium tracking-normal">®</span>
+  </a>
+  <nav aria-label="Principal" class="hidden lg:block">
+    <ul
+      class="flex items-center gap-1 rounded-full bg-forest-950/35 p-1 text-small ring-1 ring-white/10 backdrop-blur"
+    >
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.id && current === item.id ? "page" : undefined}
+              class="block rounded-full px-4 py-2 font-medium text-cream-50/80 transition-colors duration-300 hover:bg-white/10 hover:text-cream-50 aria-[current=page]:bg-white/12 aria-[current=page]:text-cream-50"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="flex items-center gap-3">
+    <StatusPill />
+    <a
+      href="/mis-turnos"
+      aria-current={current === "mis-turnos" ? "page" : undefined}
+      class="hidden h-10 items-center rounded-full px-4 text-small font-medium text-cream-50/80 transition-colors hover:text-cream-50 aria-[current=page]:text-cream-50 md:inline-flex"
+    >
+      Mis turnos
+    </a>
+    {
+      cta && (
+        <a
+          href="/reservar"
+          class="hidden h-10 items-center rounded-full bg-cream-50 px-5 font-display text-small font-semibold text-pine-ink transition-transform duration-300 motion-safe:hover:-translate-y-0.5 md:inline-flex"
+        >
+          Reservar
+        </a>
+      )
+    }
+    <details class="group lg:hidden">
+      <summary
+        class="grid size-10 cursor-pointer list-none place-items-center rounded-full ring-1 ring-white/20 [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir menú"
+      >
+        <span class="relative block h-3 w-4" aria-hidden="true">
+          <span
+            class="absolute inset-x-0 top-0 h-px bg-current transition-transform duration-300 group-open:translate-y-1.5 group-open:rotate-45"
+          ></span>
+          <span
+            class="absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-300 group-open:-translate-y-1.5 group-open:-rotate-45"
+          ></span>
+        </span>
+      </summary>
+      <nav
+        aria-label="Principal móvil"
+        class="fixed inset-x-3 top-22 z-50 rounded-[1.75rem] bg-forest-950/95 p-3 text-cream-50 ring-1 ring-white/10 backdrop-blur-xl"
+      >
+        <ul>
+          {
+            [
+              ...(home ? [] : [{ href: "/", label: "Inicio" }]),
+              ...nav,
+              { href: "/mis-turnos", label: "Mis turnos" },
+            ].map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="flex h-14 items-center justify-between rounded-2xl px-4 font-display text-[1.375rem] font-medium tracking-[-0.02em] hover:bg-white/5"
+                >
+                  {item.label}
+                  <Arrow class="size-5 text-sage-300" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href="/reservar"
+          class="mt-2 flex h-14 items-center justify-center rounded-full bg-cream-50 font-display font-semibold text-pine-ink"
+        >
+          Reservá tu turno
+        </a>
+      </nav>
+    </details>
+  </div>
+</div>

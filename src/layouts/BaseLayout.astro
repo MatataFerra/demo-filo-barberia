@@ -1,7 +1,5 @@
 ---
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
-import PhoneBar from "@/components/PhoneBar.astro";
+import SiteFooter from "@/components/site/SiteFooter.astro";
 import { BUSINESS } from "@/data/business";
 import { absoluteUrl } from "@/lib/seo";
 import "@/styles/global.css";
@@ -13,10 +11,9 @@ interface Props {
   path?: string;
   noindex?: boolean;
   jsonLd?: object[];
-  current?: "inicio" | "servicios" | "reservar" | "mis-turnos";
+  /** Show the footer call to action ("Tu próximo corte empieza acá"). */
   showClose?: boolean;
-  showPhoneBar?: boolean;
-  /** Page draws its own header and footer (home v2). */
+  /** Page draws its own header and footer (home). Otherwise pass a `hero` slot. */
   bare?: boolean;
   themeColor?: string;
 }
@@ -27,11 +24,9 @@ const {
   path = Astro.url.pathname,
   noindex = false,
   jsonLd = [],
-  current,
   showClose = true,
-  showPhoneBar = true,
   bare = false,
-  themeColor = "#f7f3ec",
+  themeColor = "#0d2418",
 } = Astro.props;
 
 const canonical = absoluteUrl(path, Astro.site);
@@ -77,7 +72,7 @@ const fullTitle = path === "/" ? title : `${title} · ${BUSINESS.name}`;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..500&family=Manrope:wght@400..700&family=Geist:wght@400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Geist:wght@400..500&display=swap"
       rel="stylesheet"
     />
 
@@ -91,7 +86,7 @@ const fullTitle = path === "/" ? title : `${title} · ${BUSINESS.name}`;
   <body class="min-h-svh">
     <a
       href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-cream-50 focus:px-4 focus:py-2 focus:text-pine-ink"
     >
       Saltar al contenido
     </a>
@@ -99,14 +94,13 @@ const fullTitle = path === "/" ? title : `${title} · ${BUSINESS.name}`;
       bare ? (
         <slot />
       ) : (
-        <>
-          <Header current={current} />
-          <main id="contenido" class="pt-nav">
+        <div class="flex min-h-svh flex-col bg-cream-100 font-body text-pine-ink">
+          <slot name="hero" />
+          <main id="contenido" class="flex-1 pb-24 sm:pb-32">
             <slot />
           </main>
-          <Footer showClose={showClose} />
-          {showPhoneBar && <PhoneBar />}
-        </>
+          <SiteFooter cta={showClose} />
+        </div>
       )
     }
   </body>

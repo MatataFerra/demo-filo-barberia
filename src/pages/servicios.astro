@@ -1,24 +1,22 @@
 ---
 import { Image } from "astro:assets";
-import ServiceRows from "@/components/ServiceRows.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import PriceRow from "@/components/site/PriceRow.astro";
 import { SERVICES_BY_ID } from "@/data/services";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { breadcrumbJsonLd, offerCatalogJsonLd } from "@/lib/seo";
+import { btn, card, eyebrow } from "@/styles/ui";
 import beard from "@/assets/photos/detalle-barba.jpg";
 import razor from "@/assets/photos/detalle-navaja.jpg";
 import comb from "@/assets/photos/detalle-peine.jpg";
 import scissors from "@/assets/photos/detalle-tijera.jpg";
+import { Arrow } from "@/components/home/icons";
 
+const S = SERVICES_BY_ID;
 const groups = [
-  {
-    label: "Cortes",
-    services: [SERVICES_BY_ID.corte, SERVICES_BY_ID["corte-lavado"], SERVICES_BY_ID.infantil],
-  },
-  {
-    label: "Barba y afeitado",
-    services: [SERVICES_BY_ID.barba, SERVICES_BY_ID.afeitado, SERVICES_BY_ID.combo],
-  },
-  { label: "Extras", services: [SERVICES_BY_ID.cejas] },
+  { label: "Cortes", services: [S.corte, S["corte-lavado"], S.infantil] },
+  { label: "Barba y afeitado", services: [S.combo, S.barba, S.afeitado] },
+  { label: "Extras", services: [S.cejas] },
 ];
 
 const details = [
@@ -32,49 +30,75 @@ const details = [
 <BaseLayout
   title="Servicios y precios"
   description="Precios de Filo Barbería en San Clemente del Tuyú: corte clásico $12.000, corte y barba $18.000, afeitado con navaja $10.000. Reservá online."
-  current="servicios"
   jsonLd={[
     offerCatalogJsonLd(Astro.site),
     breadcrumbJsonLd(Astro.site, [{ name: "Servicios y precios", path: "/servicios" }]),
   ]}
 >
-  <section class="py-20 md:py-28" aria-labelledby="page-title">
-    <div class="wrap">
-      <nav aria-label="Migas de pan" class="text-small text-muted">
-        <ol class="flex gap-2">
-          <li><a href="/" class="link-draw">Inicio</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">Servicios</li>
-        </ol>
-      </nav>
-      <div class="mt-6 grid gap-5 md:grid-cols-12 md:gap-6">
-        <h1 class="text-[2rem] leading-[2.3125rem] tracking-tight md:col-span-6 md:text-h1">
-          Servicios y precios
-        </h1>
-        <p class="text-[1.125rem] leading-7 text-muted md:col-span-6 md:text-lead">
-          Precios finales en pesos. Podés combinar servicios en un mismo turno y pagás en el local.
-        </p>
-      </div>
+  <PageHero
+    slot="hero"
+    current="servicios"
+    crumb="Servicios y precios"
+    title="Precios claros."
+    accent="Sin sorpresas."
+    lead="Precios finales en pesos. Podés combinar servicios en un mismo turno y pagás en el local, sin seña."
+    overlap
+  />
 
-      <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-6">
-        {groups.map((group) => <ServiceRows label={group.label} services={group.services} detailed />)}
+  <section class="wrap relative z-20 -mt-32" aria-label="Lista de precios">
+    <div class:list={[card, "grid gap-12 lg:grid-cols-12 lg:gap-10"]}>
+      {
+        groups.map((group, i) => (
+          <div class:list={[i === 2 ? "lg:col-span-12" : "lg:col-span-6"]}>
+            <h2 class:list={[eyebrow, "text-forest-700"]}>{group.label}</h2>
+            <ul class:list={["mt-2 border-t border-cream-300", i === 2 && "lg:grid lg:grid-cols-2 lg:gap-x-10"]}>
+              {group.services.map((service) => <PriceRow service={service} />)}
+            </ul>
+          </div>
+        ))
+      }
+      <div
+        class="flex flex-col gap-4 rounded-2xl bg-forest-900 p-6 text-cream-50 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:col-span-12"
+      >
+        <div>
+          <p class="font-display text-[1.375rem] font-medium tracking-[-0.02em]">
+            ¿Corte y barba? Llevate el combo.
+          </p>
+          <p class="mt-1 text-small text-sage-200">
+            Reemplaza a los dos por separado y queda más barato.
+          </p>
+        </div>
+        <a href="/reservar?servicio=combo" class={btn.light}>
+          Reservar combo
+          <Arrow class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
       </div>
-
-      <ul class="mt-20 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4" aria-label="Detalles del trabajo">
-        {
-          details.map((photo) => (
-            <li class="overflow-hidden">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                widths={[240, 360, 560]}
-                sizes="(min-width: 768px) 282px, 50vw"
-                class="aspect-square w-full object-cover"
-              />
-            </li>
-          ))
-        }
-      </ul>
     </div>
+  </section>
+
+  <section class="wrap pt-24 sm:pt-32" aria-labelledby="detalles-title">
+    <p class:list={[eyebrow, "text-forest-700"]}>El oficio</p>
+    <h2
+      id="detalles-title"
+      class="mt-4 max-w-2xl font-display text-[2.25rem] leading-[1.02] font-normal tracking-[-0.045em] text-balance sm:text-[3.25rem]"
+    >
+      Tijera, navaja{" "}
+      <span class="text-pine-ink/40">y toalla caliente.</span>
+    </h2>
+    <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4" aria-label="Detalles del trabajo">
+      {
+        details.map((photo) => (
+          <li class="group overflow-hidden rounded-[1.5rem]">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              widths={[240, 360, 560]}
+              sizes="(min-width: 768px) 282px, 50vw"
+              class="aspect-4/5 w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+            />
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>

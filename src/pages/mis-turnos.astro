@@ -1,31 +1,31 @@
 ---
+import PageHero from "@/components/site/PageHero.astro";
 import MyBookings from "@/islands/MyBookings";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { card } from "@/styles/ui";
 ---
 
 <BaseLayout
   title="Mis turnos"
   description="Tus turnos reservados en Filo Barbería desde este navegador."
-  current="mis-turnos"
   noindex
   showClose={false}
 >
-  <section class="py-16 md:py-24" aria-labelledby="page-title">
-    <div class="wrap">
-      <div class="grid gap-4 md:grid-cols-12 md:gap-6">
-        <h1 id="page-title" class="text-[2rem] leading-[2.3125rem] tracking-tight md:col-span-6 md:text-h1">
-          Mis turnos
-        </h1>
-        <p class="text-[1.125rem] leading-7 text-muted md:col-span-6 md:text-lead">
-          Los turnos que reservaste desde este navegador. Si no podés venir, cancelalo y el horario
-          queda libre para otra persona.
-        </p>
-      </div>
-      <div class="mt-12 md:mt-16">
-        <MyBookings client:only="preact">
-          <p slot="fallback" class="text-muted">Cargando tus turnos…</p>
-        </MyBookings>
-      </div>
+  <PageHero
+    slot="hero"
+    current="mis-turnos"
+    crumb="Mis turnos"
+    title="Tus turnos."
+    accent="Todo en un lugar."
+    lead="Los turnos que reservaste desde este navegador. Si no podés venir, cancelalo y el horario queda libre para otra persona."
+    overlap
+  />
+
+  <section class="wrap relative z-20 -mt-32" aria-label="Tus turnos">
+    <div class={card}>
+      <MyBookings client:only="preact">
+        <p slot="fallback" class="py-16 text-center text-pine-ink/60">Cargando tus turnos…</p>
+      </MyBookings>
     </div>
   </section>
 </BaseLayout>

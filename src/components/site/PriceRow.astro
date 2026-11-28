@@ -1,0 +1,49 @@
+---
+import { Arrow } from "@/components/home/icons";
+import { SERVICES_BY_ID } from "@/data/services";
+import { formatARS, formatDuration } from "@/lib/pricing";
+import type { Service } from "@/lib/schemas";
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const S = SERVICES_BY_ID;
+const comboSaving = S.corte.priceARS + S.barba.priceARS - S.combo.priceARS;
+---
+
+<li class="border-b border-cream-300">
+  <a
+    href={`/reservar?servicio=${service.id}`}
+    class="group flex items-center gap-5 py-6"
+    aria-label={`Reservar ${service.name}, ${formatARS(service.priceARS)}`}
+  >
+    <div class="min-w-0 flex-1">
+      <h3
+        class="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[1.25rem] font-medium tracking-[-0.02em]"
+      >
+        {service.name}
+        {
+          service.id === "combo" && (
+            <span class="rounded-full bg-forest-700/10 px-2.5 py-0.5 font-body text-[0.75rem] font-medium tracking-normal text-forest-700">
+              Ahorrás {formatARS(comboSaving)}
+            </span>
+          )
+        }
+      </h3>
+      <p class="mt-1 text-small text-pine-ink/60">{service.description}</p>
+    </div>
+    <div class="text-right">
+      <p class="font-body text-[1.375rem] tracking-[-0.02em] tabular-nums">
+        {formatARS(service.priceARS)}
+      </p>
+      <p class="text-small text-pine-ink/50 tabular-nums">{formatDuration(service.durationMin)}</p>
+    </div>
+    <span
+      class="grid size-10 shrink-0 place-items-center rounded-full text-forest-700 ring-1 ring-cream-300 transition-[background-color,color,rotate] duration-300 group-hover:-rotate-45 group-hover:bg-forest-800 group-hover:text-cream-50"
+      aria-hidden="true"
+    >
+      <Arrow class="size-4" />
+    </span>
+  </a>
+</li>
