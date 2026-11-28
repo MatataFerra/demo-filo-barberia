@@ -11,12 +11,13 @@ export const BUSINESS = {
   description:
     "Barbería en San Clemente del Tuyú. Cortes, barba y afeitado con navaja. Reservá tu turno online en menos de un minuto.",
   address: {
-    street: "Calle 3",
+    street: "Avenida San Martín",
     locality: "San Clemente del Tuyú",
     region: "Buenos Aires",
     country: "AR",
   },
-  mapUrl: "https://www.openstreetmap.org/search?query=Calle%203%20San%20Clemente%20del%20Tuy%C3%BA",
+  mapUrl:
+    "https://www.openstreetmap.org/search?query=Avenida%20San%20Mart%C3%ADn%20San%20Clemente%20del%20Tuy%C3%BA",
   email: "hola@filo-barberia.example",
   timeZone: "America/Argentina/Buenos_Aires",
   /** JS getDay(): 0 = domingo … 6 = sábado. */

@@ -8,7 +8,8 @@ Demo web de una barbería ficticia con sistema de turnos y precios. Sin backend:
 - **Ubicación:** San Clemente del Tuyú, Buenos Aires, Argentina (dirección ficticia)
 - **Horario:** martes a sábado, 10:00–13:00 y 14:00–20:00. Domingo y lunes cerrado.
   - Nota de temporada (solo texto, sin lógica): "En temporada de verano ampliamos horarios".
-- **Contacto:** teléfono y WhatsApp ficticios (solo en footer / contacto general).
+- **Dirección:** Avenida San Martín, San Clemente del Tuyú (solo calle y localidad, sin número ni coordenadas; regla de la skill de diseño).
+- **Contacto:** sin teléfono (la skill de diseño no permite números con formato real); solo un `mailto:` a `hola@filo-barberia.example`.
 - **Idioma:** solo español. `lang="es"`, OpenGraph `og:locale="es_AR"`.
 - **Moneda:** ARS, formateo con `Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })`.
 
@@ -61,7 +62,7 @@ Demo web de una barbería ficticia con sistema de turnos y precios. Sin backend:
 
 ## 5. Equipo
 
-- 3 barberos ficticios (nombre, especialidad corta, foto), más la opción **"Sin preferencia"**.
+- 3 barberos ficticios: Tomás Ibarra, Joaquín Ledesma y Bruno Sosa (nombre, especialidad corta, foto), más la opción **"Sin preferencia"**.
 - Mismo precio con cualquier barbero.
 - Con "Sin preferencia", un horario está disponible si **algún** barbero lo tiene libre; al confirmar se asigna el primero libre (orden estable).
 

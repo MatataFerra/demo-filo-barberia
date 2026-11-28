@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
 <footer id="contact" class="pb-bar md:pb-0">
   {
     showClose && (
-      <section class="bg-accent py-24 text-accent-ink md:py-30" aria-labelledby="close-title">
+      <section class="flex flex-col justify-center bg-accent py-24 text-accent-ink md:min-h-svh md:py-30" aria-labelledby="close-title">
         <div class="wrap grid items-center gap-12 md:grid-cols-12 md:gap-6">
           <div class="md:col-span-6">
             <h2 id="close-title" class="text-h2 tracking-tight text-balance md:text-[2.5rem] md:leading-12">
@@ -63,7 +63,7 @@ const year = new Date().getFullYear();
       </p>
     </div>
     <div class="md:col-span-4 md:col-start-9">
-      <h2 class="mb-3 text-label font-medium">Horarios</h2>
+      <p class="mb-3 text-label font-medium">Horarios</p>
       <Hours />
     </div>
   </div>
@@ -82,7 +82,7 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
     <p class="text-muted">
-      © {year} {BUSINESS.name} ·
+      © {year} {BUSINESS.name} ·{" "}
       <a class="link-draw" href="/creditos">Fotografías vía Unsplash</a>
     </p>
   </div>
